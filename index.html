@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ee">
+  <meta name="description" content="Explore an HFT research platform through option pricing, Monte Carlo simulation, structured payoffs and a dependency-aware valuation graph.">
+  <title>HFT Quant Lab — From market data to model value</title>
+
+<style>
+
+:root{--paper:#f5f5ee;--surface:#fffefa;--ink:#202c24;--muted:#6a736a;--line:#dce0d3;--green:#286445;--lime:#d8e9aa;--dark:#14271f;--amber:#b48539;--mono:'DM Mono',monospace;--sans:'DM Sans',Arial,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7b9c54;outline-offset:4px}h1,h2,h3,p{margin:0}button{color:inherit}button,input,select{border-radius:0}code{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}strong{font-weight:600}.wrap{max-width:1216px;margin:0 auto;padding:0 32px}.muted{color:var(--muted)}.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.095em;font-weight:400;line-height:1.6}.site-header{height:88px;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 44px;border-bottom:1px solid var(--line);gap:22px}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:-.035em;white-space:nowrap}.brand-light{font-size:12px;font-weight:450;letter-spacing:.015em}.brand-mark{height:35px;width:35px;display:grid;place-items:center;background:var(--green);color:var(--lime);font-family:Georgia,serif;font-size:35px;line-height:1;border-radius:50%}.site-header nav{display:flex;gap:28px;font-size:12px;color:#536052}.site-header nav a:hover{color:var(--green)}.header-tag{font-family:var(--mono);font-size:10px;display:flex;gap:7px;align-items:center;white-space:nowrap}.status-dot,.small-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5a8651;flex-shrink:0}.hero{padding-top:64px;padding-bottom:60px;display:grid;grid-template-columns:1.5fr 1fr;gap:60px}.hero .eyebrow{display:flex;gap:12px;align-items:center}.mini-rule{width:27px;height:1px;background:var(--green);display:inline-block}h1{font-family:var(--serif);font-size:76px;font-weight:400;line-height:.99;letter-spacing:-.025em;margin:24px 0}h1 em{color:var(--green);font-weight:400}.hero-description{max-width:490px;font-size:15px;color:var(--muted);line-height:1.8}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:27px}.button{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:25px;min-height:45px;padding:11px 18px;font-size:12px;font-weight:550;line-height:1.4;transition:background .18s,transform .18s}.button:hover{transform:translateY(-1px)}.button.primary{background:var(--green);color:#fff}.button.primary:hover{background:#1d5036}.button.secondary{background:transparent;border-color:#c5cdbb}.button.secondary:hover{background:#e8eddf}.text-link{font-size:12px;border-bottom:1px solid #abb99d;padding-bottom:4px}.hero-tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;font-size:10px;color:#66745e}.hero-tags span:before{content:'+';margin-right:7px;color:var(--green)}.hero-aside{align-self:stretch;border-left:1px solid var(--line);padding-left:40px;padding-top:20px;display:flex;flex-direction:column;justify-content:space-between}.research-stamp{display:flex;gap:17px;align-items:center}.stamp-icon{font-family:var(--serif);font-style:italic;font-size:52px;width:70px;height:70px;border:1px solid #bdcbb0;border-radius:50%;display:grid;place-items:center;color:var(--green)}.research-stamp p{font-family:var(--serif);font-size:27px;line-height:1.2;margin-top:10px}.research-stamp .eyebrow{font-size:9px;color:var(--muted)}.hero-equation{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:24px;gap:0 12px}.hero-equation>span:first-child{font-family:var(--mono);font-size:12px;color:var(--muted)}.hero-equation .equation-arrow{grid-column:1;line-height:1.4;font-size:23px;color:#839176}.hero-equation strong{grid-column:1;font-family:var(--serif);font-size:34px;line-height:1.2;font-weight:400}.hero-equation strong span{color:var(--green)}.hero-equation p{grid-column:2;grid-row:1/4;font-size:12px;border-left:1px solid var(--line);padding-left:20px;color:var(--muted)}.hero-note{margin-top:28px;font-size:10px;color:var(--muted);display:flex;align-items:center;gap:7px}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}.section-heading h2{font-family:var(--serif);font-size:44px;font-weight:400;letter-spacing:-.015em;line-height:1.12;margin-top:9px}.section-heading>.badge{align-self:center}.section-heading>p{font-size:12px;line-height:1.8;text-align:right}.section-space{margin-top:80px}.section-anchor{scroll-margin-top:30px}.workbench{display:grid;grid-template-columns:282px minmax(0,1fr);border:1px solid #cbd3c1;background:var(--surface)}.input-panel{padding:25px;border-right:1px solid var(--line)}h3{font-size:14px;font-weight:550}.panel-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}.quiet-button{border:0;background:none;font-size:10px;color:var(--muted);padding:5px 0}.segmented{display:flex;padding:3px;background:#edf0e6;gap:2px;margin-bottom:23px}.segmented button{border:0;background:none;font-size:11px;padding:9px 8px;flex:1}.segmented button[aria-pressed=true]{background:var(--surface);color:var(--green);box-shadow:0 1px 5px #14271f12}.control-group{margin:0 0 20px}.control-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:11px}.control-label label{color:#616e5d}.control-value{display:flex;align-items:center;gap:3px;font-family:var(--mono);font-size:12px}.control-value input{width:60px;border:0;border-bottom:1px solid transparent;background:transparent;text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink);padding:0;appearance:textfield}.control-value input::-webkit-inner-spin-button{appearance:none}.control-value input:hover{border-bottom-color:#adb89f}.control-value span{font-size:10px;color:var(--muted)}input[type=range]{--progress:50%;appearance:none;width:100%;height:3px;background:linear-gradient(to right,var(--green) 0%,var(--green) var(--progress),#dce3d2 var(--progress),#dce3d2 100%);border:0;display:block;margin:13px 0 10px;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border:2px solid var(--surface);border-radius:50%;background:var(--green);box-shadow:0 0 0 1px #9caf8c}input[type=range]::-moz-range-thumb{width:10px;height:10px;border:2px solid var(--surface);border-radius:50%;background:var(--green)}.range-limits{display:flex;justify-content:space-between;font-size:9px;font-family:var(--mono);color:#85907d}.assumptions{border-top:1px solid var(--line);padding-top:16px;font-size:10px;color:var(--muted)}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}.assumptions summary{display:flex;justify-content:space-between;color:#52614d}.assumptions p{margin-top:10px;line-height:1.7}.output-panel{padding:27px 28px 18px;min-width:0}.price-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.premium{font-family:var(--mono);font-size:42px;letter-spacing:-.065em;line-height:1.25;margin:8px 0 6px;font-weight:400}.premium-unit{font-family:var(--sans);font-size:12px;letter-spacing:0;margin-left:10px;color:var(--muted)}#premium-context{font-size:11px}.model-label{font-size:11px;align-self:flex-start;margin-top:3px}.model-label>.status-dot{margin-right:6px}.model-label>div{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:8px}.greek-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin-bottom:22px}.greek-row>div{border-left:1px solid var(--line);padding-left:20px}.greek-row>div:first-child{border-left:0;padding-left:0}.greek-row span{font-size:10px;color:var(--muted);display:block}.greek-row span i{float:right;margin-right:20px;font-family:Georgia,serif;font-style:normal;color:#8c9b80;font-size:14px}.greek-row strong{font-family:var(--mono);font-size:18px;font-weight:400;display:block;margin-top:4px}.greek-row small{font-size:9px;color:#829078;display:block}.chart-shell{overflow:hidden}.dark-chart{background:var(--dark);color:#e5eddc;padding:15px 12px 8px}.chart-toolbar{display:flex;justify-content:space-between;align-items:center;padding:0 9px 2px;gap:10px}.chart-tabs{display:flex;gap:20px}.chart-tabs button{color:#9aaa9a;font-size:10px;padding:7px 0;border:0;border-bottom:1px solid transparent;background:transparent}.chart-tabs button[aria-pressed=true]{color:#e0f1c1;border-bottom-color:#cfe4a4}.chart-hint{font-family:var(--mono);font-size:8px;color:#9bad9b}.chart-container{position:relative;min-height:275px;width:100%;min-width:0}.chart-container svg{display:block;width:100%;overflow:visible}.chart-container .tooltip{position:absolute;z-index:5;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 5px 18px #10231916;padding:10px 12px;font-size:11px;line-height:1.7;max-width:210px}.tooltip strong{font-family:var(--mono);font-weight:500}.chart-legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:0 10px 8px;font-size:9px;color:#b0c1ad}.chart-legend span,.simulation-footer>span:first-child{display:flex;align-items:center;gap:6px}.legend-line{display:inline-block;width:16px;height:0;border-top:2px solid #a6d695}.legend-line.dashed{border-top:1px dashed #90a08b}.legend-line.green{border-top-color:var(--green)}.legend-line.amber{border-top-color:var(--amber)}.light-legend{color:var(--muted);padding:5px 0 20px;justify-content:flex-start}.explanation-line{display:flex;gap:9px;align-items:flex-start;padding-top:13px;color:var(--muted);font-size:10px;line-height:1.7}.explain-icon{border:1px solid #9cae8e;border-radius:50%;width:13px;height:13px;flex-shrink:0;display:grid;place-items:center;font-size:9px;margin-top:2px}.iv-strip{border:1px solid var(--line);border-top:0;padding:23px 27px;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#eef1e5}.iv-strip h3{font-size:13px;margin-top:4px}.iv-strip p{font-size:10px;color:var(--muted);margin-top:5px}.iv-action{display:flex;gap:15px;align-items:center}.iv-action label{font-size:9px;color:var(--muted);display:flex;flex-direction:column;gap:4px}.iv-action input{width:106px;background:var(--surface);border:1px solid #c6d0ba;padding:6px 9px;font-family:var(--mono);font-size:13px}.iv-action .button{min-height:36px;white-space:nowrap;padding:8px 12px;font-size:11px;gap:13px}.iv-result{min-width:133px;border-left:1px solid #c8d1bc;padding-left:17px}.iv-result strong{font-family:var(--mono);font-size:22px;font-weight:400;color:var(--green);display:block}.iv-result span{display:block;font-size:9px;color:var(--muted);max-width:165px}.simulation-grid{display:grid;grid-template-columns:minmax(0,1fr) 285px;border:1px solid var(--line);background:var(--surface)}.simulation-visual{padding:23px 25px;min-width:0}.surface-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}.surface-toolbar .muted{font-size:10px}.surface-toolbar h3{font-size:13px;margin-bottom:3px}.badge{display:inline-flex;align-items:center;background:#e8eedb;color:#4b653d;padding:4px 9px;font-family:var(--mono);font-size:9px;white-space:nowrap}.badge.stale{color:#8b6c2b;background:#f5eddb}.simulation-footer{display:flex;justify-content:space-between;gap:20px;font-size:9px;color:var(--muted);font-family:var(--mono);padding:8px 0 0}.simulation-panel{padding:27px 25px;background:#e8eddd;border-left:1px solid var(--line)}.sim-price{font-family:var(--mono);font-size:32px;letter-spacing:-.05em;margin-top:13px;line-height:1.4}.simulation-panel>p.muted{font-size:10px;margin-top:4px;margin-bottom:22px}.comparison-row{display:flex;justify-content:space-between;gap:12px;font-size:10px;padding:10px 0;border-top:1px solid #d1dac5}.comparison-row strong{font-family:var(--mono);font-weight:400}.select-label{display:block;font-size:10px;color:#596a50;margin-top:20px}.select-label select{display:block;width:100%;border:1px solid #c7d2b8;background:#f6f8ef;padding:9px;font-family:var(--mono);font-size:11px;margin-top:7px}.simulation-panel>.button{width:100%;font-size:11px;margin-top:12px;gap:17px}.small-copy{font-size:10px;color:var(--muted);line-height:1.8}.simulation-panel .small-copy{margin-top:15px}.structured-section{padding:54px 0 42px;background:#e9edde;border-top:1px solid #d4ddc6;border-bottom:1px solid #d4ddc6}.extension-badge{background:transparent;border:1px solid #b5c2a6;color:#60754e;font-size:9px}.structured-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:55px;padding-top:16px}.structured-copy h3{font-family:var(--serif);font-size:34px;line-height:1.12;font-weight:400;letter-spacing:-.01em}.structured-copy>p:not(.small-copy){font-size:12px;color:#637457;margin-top:17px;margin-bottom:27px}.structured-copy .control-group{margin-bottom:24px}.structured-copy .control-label output{font-family:var(--mono);font-size:15px}.structured-copy input[type=range]{--surface:#e9edde}.structured-pv{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #bfcead;padding-top:18px;margin-top:30px;margin-bottom:13px}.structured-pv strong{display:block;font-family:var(--mono);font-size:28px;font-weight:400;margin-top:6px;letter-spacing:-.05em}.structured-pv>span{font-size:9px;line-height:1.8;color:var(--muted);max-width:115px}.structured-visual{min-width:0;padding-top:0}.structured-visual .chart-container{min-height:300px}.scenario-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #c4d1b6;border-bottom:1px solid #c4d1b6;margin-top:15px}.scenario-grid>div{padding:13px 10px;border-left:1px solid #c4d1b6}.scenario-grid>div:first-child{padding-left:0;border-left:0}.scenario-grid span{display:block;font-size:9px;color:var(--muted)}.scenario-grid strong{display:block;font-family:var(--mono);font-size:18px;font-weight:400;margin-top:6px}.scenario-grid small{font-size:9px;line-height:1.4;color:#5c7351}.leg-details{border-top:1px solid #bdccac;margin-top:32px;padding-top:17px}.leg-details summary{display:flex;justify-content:space-between;gap:20px;font-size:12px}.leg-details summary>span{font-family:var(--mono);font-size:10px;color:var(--muted)}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:20px;text-align:left}th{font-weight:500;color:var(--muted);font-size:10px}th,td{padding:11px 12px;border-bottom:1px solid #c6d3b8}td:not(:first-child){font-family:var(--mono)}td:first-child,th:first-child{padding-left:0}.leg-details .small-copy{margin-top:12px}.dag-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px}.dag-surface{background:var(--surface);border:1px solid var(--line);padding:22px;min-width:0}.dag-container{position:relative;padding:22px 0 18px;display:flex;flex-direction:column;gap:54px;min-height:380px}.dag-container svg{position:absolute;top:0;left:0;pointer-events:none;width:100%;height:100%;overflow:visible}.dag-row{display:grid;position:relative;z-index:1;gap:15px}.dag-sources{grid-template-columns:repeat(4,1fr)}.dag-middle{grid-template-columns:1fr 1fr;padding:0 55px;gap:60px}.dag-outputs{grid-template-columns:repeat(3,1fr);gap:30px}.dag-node{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #d5ddcc;background:#f5f7ef;min-width:0;padding:10px 12px;min-height:80px;transition:background .3s,border-color .3s}.dag-node span{font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:#8c9880}.dag-node strong{font-size:11px;font-weight:500;margin:5px 0 4px}.dag-node em{font-family:var(--mono);font-size:10px;font-style:normal;color:#5d7251}.dag-node.recomputed{background:#e3efd4;border-color:#94b378}.dag-node.selected{outline:1px solid #4c7847;outline-offset:3px}.dag-node.model-node{background:var(--green);color:#fff;border-color:var(--green)}.dag-node.model-node span,.dag-node.model-node em{color:#c8e1bc}.dag-node.model-node.recomputed{background:#387d50}.dag-legend{display:flex;gap:20px;font-size:9px;color:var(--muted);margin-top:13px}.dag-legend>span{display:flex;align-items:center;gap:6px}.node-swatch{width:9px;height:9px;background:#eff3e8;border:1px solid #c9d3bd}.node-swatch.recomputed{background:#d8eac5;border-color:#94b378}.dag-panel{padding:24px 0 0}.dag-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}.dag-actions button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid #cbd5c0;background:transparent;padding:11px 12px;font-size:11px;transition:background .2s}.dag-actions button:hover{background:#e8eddd}.dag-counts{display:grid;grid-template-columns:1fr 1fr;margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}.dag-counts strong{font-family:var(--mono);font-size:27px;font-weight:400;display:block;line-height:1.2}.dag-counts span{font-size:10px;color:var(--muted)}.node-inspector{background:#e9eddf;padding:15px;min-height:132px;margin-bottom:16px}.node-inspector p{font-size:10px;line-height:1.8;margin-top:8px;color:#5c6e52}.node-inspector code{display:block;font-size:10px;margin-top:10px;color:#3f623a}.evidence-list{border-top:1px solid #bfcbb4}.evidence-list details{border-bottom:1px solid #cfd8c4}.evidence-list summary{display:grid;grid-template-columns:35px 1fr auto 20px;align-items:center;gap:12px;padding:20px 0;font-size:15px}.evidence-number{font-family:var(--mono);font-size:10px;color:#829171}.evidence-badge{font-family:var(--mono);font-size:9px;color:#65795a}.expand-symbol{font-size:18px;color:#7b8e6e;text-align:right}.evidence-list details[open] .expand-symbol{transform:rotate(45deg)}.evidence-body{padding:0 32px 24px 47px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px}.evidence-body p{font-size:12px;color:var(--muted);line-height:1.8}.evidence-body code{font-size:10px;line-height:1.9;color:#4d6946}.integrity-note{display:flex;align-items:center;gap:20px;margin-top:34px;border:1px solid #ccd7c1;padding:24px;background:#eef2e5}.integrity-icon{border:1px solid #a9bf94;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;flex-shrink:0;color:var(--green)}.integrity-note>div{flex:1}.integrity-note h3{font-size:13px}.integrity-note p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:5px;max-width:690px}.integrity-note .button{font-size:10px;gap:12px;white-space:nowrap}.methodology{margin-top:24px;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:20px}.methodology summary{display:flex;justify-content:space-between;color:#62765a}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:22px}.method-grid h3{font-size:12px}.method-grid p,.method-grid li{font-size:11px;color:var(--muted);line-height:1.9;margin-top:7px}.method-grid ul{list-style:none;padding:0;margin:0}.method-grid a{text-decoration:underline;text-decoration-color:#bbcbb0;text-underline-offset:3px}.site-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:64px;padding-top:27px;padding-bottom:28px;border-top:1px solid var(--line)}.site-footer p{font-size:11px;color:var(--muted)}.site-footer .brand-mark{width:28px;height:28px;font-size:29px}.site-footer .brand{font-size:13px}.site-footer .brand-light{font-size:10px}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--dark);color:#e4efd9;padding:12px 20px;font-size:12px;z-index:30;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}#toast.visible{opacity:1;transform:translate(-50%,0)}.skip-link{position:fixed;top:-60px;left:12px;background:var(--green);color:white;padding:10px 15px;z-index:40}.skip-link:focus{top:10px}.noscript{position:fixed;bottom:0;left:0;right:0;padding:15px;background:#fff1d5;color:#5e451c;text-align:center}
+@media(min-width:1450px){.wrap{max-width:1300px}.hero{gap:90px}h1{font-size:85px}.workbench{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:1050px){.site-header{padding:0 27px}.site-header nav{gap:18px}.header-tag{display:none}.hero{gap:30px}.hero-aside{padding-left:26px}h1{font-size:66px}.research-stamp p{font-size:23px}.stamp-icon{width:53px;height:53px;font-size:41px}.hero-equation{grid-template-columns:1fr}.hero-equation p{display:none}.workbench{grid-template-columns:250px minmax(0,1fr)}.input-panel{padding:20px}.output-panel{padding:23px 20px 16px}.premium{font-size:36px}.model-label{font-size:9px}.greek-row>div{padding-left:12px}.greek-row strong{font-size:16px}.greek-row span i{margin-right:12px}.iv-strip{align-items:flex-start;flex-direction:column;gap:16px}.iv-action{width:100%}.iv-result{margin-left:auto}.simulation-grid{grid-template-columns:minmax(0,1fr) 250px}.simulation-panel{padding:23px 20px}.structured-grid{grid-template-columns:235px minmax(0,1fr);gap:35px}.dag-layout{grid-template-columns:minmax(0,1fr) 230px;gap:20px}.dag-surface{padding:18px}.dag-row{gap:8px}.dag-middle{padding:0 20px;gap:45px}.dag-outputs{gap:13px}.dag-node{padding:9px 8px}.dag-node strong{font-size:10px}.dag-node em{font-size:9px}}
+@media(max-width:760px){.wrap{padding:0 21px}.site-header{height:72px;padding:0 21px}.site-header nav a:nth-child(2),.site-header nav a:nth-child(3){display:none}.site-header nav{gap:15px;font-size:10px}.brand{font-size:14px;gap:8px}.brand-light{font-size:10px}.brand-mark{width:29px;height:29px;font-size:30px}.hero{display:block;padding-top:41px;padding-bottom:42px}.hero .eyebrow{font-size:8px;letter-spacing:.055em;gap:8px}h1{font-size:63px;margin:22px 0}.hero-description{font-size:13px;max-width:460px}.hero-actions{gap:22px;margin-top:22px}.hero-actions .button{font-size:11px;padding:12px 14px;gap:18px}.hero-actions .text-link{font-size:10px}.hero-tags{margin-top:24px;gap:10px;font-size:9px}.hero-aside{display:none}.section-heading{gap:15px;align-items:flex-start;margin-bottom:20px}.section-heading h2{font-size:36px}.section-heading>p{font-size:10px;text-align:left;max-width:180px;align-self:flex-end}.section-heading .eyebrow{font-size:9px}.workbench{grid-template-columns:1fr}.input-panel{border-right:0;border-bottom:1px solid var(--line);padding:21px}.panel-topline{margin-bottom:17px}#pricing-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.option-type{max-width:290px;margin-bottom:20px}.control-group{margin-bottom:20px}.assumptions{padding-top:13px}.output-panel{padding:24px 20px 16px}.price-head{margin-bottom:20px}.premium{font-size:38px}.model-label{font-size:9px}.model-label>div{font-size:8px}.greek-row{padding:13px 0}.greek-row strong{font-size:17px}.greek-row small{font-size:8px}.chart-container{min-height:250px}.chart-hint{font-size:7px}.chart-tabs{gap:18px}.iv-strip{padding:21px}.iv-strip .eyebrow{font-size:9px}.iv-strip h3{font-size:13px}.iv-action{gap:12px;flex-wrap:wrap}.iv-result{min-width:105px;padding-left:12px}.iv-action input{width:93px}.iv-action .button{font-size:10px;padding:8px 10px;gap:9px}.iv-result strong{font-size:20px}.iv-result span{max-width:125px;font-size:8px}.section-space{margin-top:55px}.simulation-grid{grid-template-columns:1fr}.simulation-visual{padding:21px 17px 18px}.simulation-panel{border-left:0;border-top:1px solid var(--line);padding:23px;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.simulation-panel>.eyebrow,.sim-price,.simulation-panel>p.muted{grid-column:1}.sim-price{font-size:30px}.simulation-panel>p.muted{margin-bottom:20px}.simulation-panel .comparison-row{grid-column:2;font-size:9px}.simulation-panel .comparison-row:nth-of-type(2){grid-row:2;align-self:center}.simulation-panel .comparison-row:nth-of-type(3){grid-row:3;align-self:start}.simulation-panel .select-label{grid-column:1;margin-top:0}.simulation-panel>.button{grid-column:2;align-self:end;margin-top:0;gap:8px;font-size:10px;min-height:40px}.simulation-panel .small-copy{grid-column:1/-1;margin-top:16px}.structured-section{padding:37px 0}.structured-section .section-heading{align-items:flex-start}.extension-badge{font-size:8px;white-space:normal;max-width:110px;text-align:center;line-height:1.7}.structured-grid{grid-template-columns:1fr;gap:28px}.structured-copy{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.structured-copy h3{font-size:30px;grid-column:1}.structured-copy>p:not(.small-copy){grid-column:2;grid-row:1;font-size:11px;margin:0}.structured-copy .control-group{margin-top:25px;margin-bottom:15px}.structured-pv{grid-column:1/-1;margin-top:5px;justify-content:flex-start;gap:30px}.structured-copy .small-copy{grid-column:1/-1}.structured-visual .chart-container{min-height:265px}.light-legend{gap:13px;font-size:8px;justify-content:center}.scenario-grid{margin-top:12px}.scenario-grid strong{font-size:16px}.scenario-grid span,.scenario-grid small{font-size:8px}.leg-details summary{font-size:11px}.leg-details summary>span{font-size:8px;align-self:center}.dag-layout{grid-template-columns:1fr}.dag-surface{padding:20px 16px}.dag-container{gap:52px;min-height:380px}.dag-sources{grid-template-columns:repeat(4,1fr);gap:7px}.dag-node{padding:8px 7px;min-height:77px}.dag-node span{font-size:7px}.dag-node strong{font-size:9px;line-height:1.4}.dag-node em{font-size:8px}.dag-middle{padding:0 25px;gap:40px}.dag-outputs{gap:20px}.dag-panel{padding-top:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.dag-panel>.eyebrow{grid-column:1/-1}.dag-actions{margin:0;grid-column:1;grid-row:2/4}.dag-actions button{font-size:10px}.dag-counts{grid-column:2;grid-row:2;margin:0;padding:12px 0}.dag-counts strong{font-size:23px}.dag-counts span{font-size:9px}.node-inspector{grid-column:2;grid-row:3;min-height:118px;margin:0;padding:12px}.node-inspector .eyebrow{font-size:8px}.node-inspector p{font-size:9px}.node-inspector code{font-size:9px}.dag-panel>.small-copy{grid-column:1/-1;font-size:9px}.engineering-section .section-heading>p{display:none}.evidence-list summary{grid-template-columns:24px 1fr 16px;gap:9px;padding:18px 0;font-size:13px}.evidence-badge{grid-column:2;grid-row:2;font-size:8px;margin-top:-5px}.expand-symbol{grid-column:3;grid-row:1/3}.evidence-body{padding:0 15px 20px 33px;grid-template-columns:1fr;gap:12px}.evidence-body p{font-size:11px}.evidence-body code{font-size:9px}.integrity-note{padding:20px;flex-wrap:wrap;gap:13px;margin-top:27px}.integrity-note>div{flex-basis:calc(100% - 50px)}.integrity-note h3{font-size:12px}.integrity-note p{font-size:10px}.integrity-note .button{margin-left:48px}.method-grid{grid-template-columns:1fr;gap:22px}.methodology summary{font-size:11px}.site-footer{margin-top:45px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;gap:16px}.site-footer p{order:3;flex-basis:100%;font-size:10px}.site-footer>.text-link{font-size:10px}}
+@media(max-width:400px){h1{font-size:56px}.site-header nav a:first-child{display:none}.hero-actions{gap:15px}.hero-actions .button{gap:12px}.hero-tags{font-size:8px}.section-heading>p{display:none}.section-heading h2{font-size:34px}.premium{font-size:34px}.model-label{font-size:8px;max-width:100px}.model-label>div{font-size:7px}.greek-row strong{font-size:15px}.greek-row>div{padding-left:10px}.greek-row span i{margin-right:10px}.iv-action{gap:10px}.iv-result{min-width:91px;padding-left:10px}.iv-action input{width:83px}.iv-action .button{gap:7px}.iv-result strong{font-size:19px}.iv-result span{max-width:100px}.dag-sources{grid-template-columns:repeat(2,1fr);gap:10px}.dag-container{gap:42px}.dag-node strong{font-size:11px}.dag-node span{font-size:8px}.dag-node em{font-size:9px}.dag-middle{padding:0 10px;gap:28px}.dag-outputs{gap:9px}.dag-outputs .dag-node strong{font-size:10px}.dag-outputs .dag-node em{font-size:8px}.simulation-panel{gap:0 15px}.simulation-panel>.button{font-size:9px;gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.button span{font-family:Arial,sans-serif;font-size:16px}.expiry-state{min-height:275px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);gap:7px}.expiry-state>strong{font-family:var(--mono);font-size:40px;color:var(--green);font-weight:400}.expiry-state>p{font-size:12px}.expiry-state>span:last-child{font-size:11px;line-height:1.8;margin-top:8px}
+
+@media(max-width:760px){.input-panel{min-width:0}#pricing-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.control-value input{width:49px}}
+@media(max-width:400px){#pricing-controls .control-label{flex-direction:column;align-items:flex-start;gap:5px}#pricing-controls .control-value input{text-align:left;width:49px}#pricing-controls .control-label label{min-height:18px}}
+
+/* Project overview and guided demonstration. */
+html{scroll-padding-bottom:180px}body{font-size:16px}.hero-description{font-size:17px}.hero-actions .button,.hero-actions .text-link{font-size:14px}.site-header nav{font-size:14px}.hero-tags{font-size:12px}.project-overview{padding-bottom:70px}.section-heading>p{font-size:14px}.map-heading{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:20px 24px;background:#e7eddf;border-bottom:1px solid var(--line)}.map-heading h3{font-size:17px}.map-heading>span{font-size:12px;color:#4e6049}.capability-map{border:1px solid #cbd3c1;background:var(--surface)}.foundation-grid,.demo-entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.foundation-grid article{padding:25px 23px;min-width:0;border-right:1px solid var(--line)}.foundation-grid article:last-child{border-right:0}.map-category{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#566e46;margin-bottom:12px}.foundation-grid h3{font-size:16px;line-height:1.4;margin-bottom:11px}.foundation-grid p{font-size:14px;color:#586754;line-height:1.7}.foundation-grid code{display:block;margin-top:18px;font-size:11px;color:#6b7764}.map-divider{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 24px;font-size:13px;background:#f0f2e9;color:#5e6a56}.demo-entry-grid button{background:transparent;text-align:left;border:0;border-right:1px solid var(--line);padding:22px 23px}.demo-entry-grid button:last-child{border-right:0}.demo-entry-grid button:hover{background:#edf3e7}.demo-entry-grid strong{display:block;font-size:15px;line-height:1.4;margin-bottom:8px}.demo-entry-grid button>span:last-child{display:block;font-size:13px;line-height:1.7;color:#586754}.map-footnote{padding:16px 23px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:25px;font-size:12px;color:#5e6a56}.map-footnote>span{max-width:750px}.map-footnote .text-link{white-space:nowrap}.tour-panel{position:fixed;z-index:30;bottom:18px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 36px));display:flex;align-items:center;gap:24px;background:var(--surface);border:1px solid #a7b99a;box-shadow:0 12px 40px #14271f28;padding:20px 24px}.tour-panel[hidden]{display:none}.tour-progress{min-width:85px;display:grid;gap:4px;font-family:var(--mono);color:#426c35}.tour-progress span:first-child{font-size:22px}.tour-progress span:last-child{font-size:9px;letter-spacing:.04em}.tour-copy{flex:1;min-width:0}.tour-copy strong{font-size:17px}.tour-copy p{font-size:14px;color:#5d6b56;line-height:1.6;margin-top:5px}.tour-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.tour-actions .button{font-size:13px;min-height:40px;padding:9px 14px}.tour-actions .quiet-button{font-size:12px;padding:10px}.tour-open{padding-bottom:150px}.tour-open #toast{bottom:170px}.evidence-body p{font-size:14px}.evidence-list summary{font-size:16px}.evidence-badge{font-size:11px}.evidence-body code{font-size:12px}.small-copy,.explanation-line,.assumptions{font-size:12px}.control-label{font-size:13px}.control-value input{font-size:14px}.range-limits{font-size:11px}.control-value span{font-size:11px}.eyebrow{font-size:11px}.quiet-button{font-size:12px}.segmented button{font-size:13px}.chart-hint{font-size:10px}.chart-tabs button{font-size:12px}.chart-legend{font-size:11px}.surface-toolbar h3{font-size:15px}.surface-toolbar .muted{font-size:12px}.simulation-panel>p.muted,.comparison-row,.select-label{font-size:12px}.simulation-panel>.button{font-size:13px}.simulation-footer{font-size:11px}.badge{font-size:10px}.dag-actions button{font-size:13px}.dag-node strong{font-size:12px}.dag-node span{font-size:10px}.dag-node em{font-size:11px}.node-inspector p{font-size:13px}.node-inspector code{font-size:12px}.chart-container .tooltip{font-size:12px}.site-header nav a:hover,.text-link:hover{color:var(--green)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#52664a 50%),linear-gradient(135deg,#52664a 50%,transparent 50%)!important;background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:28px!important}
+@media(max-width:1050px){.foundation-grid,.demo-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foundation-grid article,.demo-entry-grid button{border-bottom:1px solid var(--line)}.foundation-grid article:nth-child(2n),.demo-entry-grid button:nth-child(2n){border-right:0}.tour-panel{gap:15px}.tour-progress{min-width:70px}.tour-actions{gap:6px}.tour-actions .button{padding:8px 10px}}
+@media(max-width:760px){.hero-description{font-size:16px}.site-header nav a{display:none!important}.site-header nav a:last-child{display:inline!important}.hero-actions{gap:18px;flex-wrap:wrap}.hero-actions .button,.hero-actions .text-link{font-size:13px}.map-heading{padding:17px;display:block}.map-heading>span{display:block;margin-top:6px}.foundation-grid article,.demo-entry-grid button{padding:20px 17px}.foundation-grid h3{font-size:15px}.foundation-grid p{font-size:13px}.foundation-grid code{font-size:10px}.map-category{font-size:10px}.map-divider{padding:12px 17px}.map-footnote{padding:17px;display:block}.map-footnote .text-link{display:inline-block;margin-top:13px}.project-overview{padding-bottom:48px}.tour-panel{width:calc(100% - 20px);bottom:10px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:11px 14px}.tour-progress{display:none}.tour-copy{grid-column:1/-1}.tour-copy strong{font-size:15px}.tour-copy p{font-size:12px;line-height:1.5;margin-top:3px}.tour-actions{grid-column:1/-1;justify-content:flex-end}.tour-actions .button{font-size:12px;min-height:36px;padding:7px 12px}.tour-actions .quiet-button{font-size:12px}.tour-open{padding-bottom:195px}.tour-open #toast{bottom:205px}.section-heading>p{font-size:12px}.control-label{font-size:12px}.control-value input{font-size:13px}.range-limits{font-size:10px}.small-copy,.explanation-line,.assumptions{font-size:11px}.chart-legend{font-size:10px}.chart-hint{display:none}.dag-node strong{font-size:10px}.dag-node span{font-size:9px}.dag-node em{font-size:9px}.node-inspector p{font-size:11px}.node-inspector code{font-size:11px}.dag-actions button{font-size:11px}.evidence-body p{font-size:13px}.evidence-list summary{font-size:14px}.evidence-badge{font-size:10px}.simulation-panel .comparison-row{font-size:11px}.simulation-panel>.button{font-size:11px}.simulation-footer{font-size:10px}.surface-toolbar .muted{font-size:11px}.surface-toolbar h3{font-size:14px}}
+@media(max-width:400px){.foundation-grid,.demo-entry-grid{grid-template-columns:1fr}.foundation-grid article,.demo-entry-grid button{border-right:0}.foundation-grid h3{font-size:16px}.foundation-grid p{font-size:14px}.foundation-grid code{font-size:11px}.demo-entry-grid strong{font-size:16px}.demo-entry-grid button>span:last-child{font-size:14px}.map-category{font-size:11px}.dag-node strong{font-size:11px}.dag-node em{font-size:10px}.control-label{font-size:12px}.tour-panel{padding:13px}.tour-copy p{font-size:12px}}
+@media print{.tour-panel,.hero-actions,#toast{display:none!important}.tour-open{padding-bottom:0}}
+
+</style>
+
+</head>
+<body>
+  <a class="skip-link" href="#pricing">Skip to the pricing lab</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="HFT Quant Lab home"><span class="brand-mark" aria-hidden="true">∿</span><span>HFT<span class="brand-light"> / QUANT LAB</span></span></a>
+    <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#pricing">Pricing lab</a><a href="#architecture">Architecture</a><a href="#engineering">Inside the project</a></nav>
+    <span class="header-tag">Standalone interactive demo</span>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="mini-rule"></span> INTERACTIVE QUANT RESEARCH</p>
+        <h1>From market data<br>to <em>model value.</em></h1>
+        <p class="hero-description">Research software connecting Indian exchange data, options analytics and portfolio controls. Explore the models and engineering through a working demo.</p>
+        <div class="hero-actions"><button class="button primary" id="start-demo" type="button">Start the guided demo</button><a class="text-link" href="#overview">See the project map</a><a class="text-link" href="https://github.com/Shivam-Shandilya1/HFT-Microstructure-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗ (private repository)</a></div>
+        <div class="hero-tags"><span>Options analytics</span><span>Market-data pipelines</span><span>Portfolio controls</span></div>
+      </div>
+      <div class="hero-aside">
+        <div class="research-stamp"><span class="stamp-icon" aria-hidden="true">ƒ</span><div><span class="eyebrow">THE RESEARCH QUESTION</span><p>What is a future payoff<br>worth <em>today?</em></p></div></div>
+        <div class="hero-equation"><span>Market snapshot</span><span class="equation-arrow">↓</span><strong>Price <span>+ Risk</span></strong><p>Change an assumption.<br>See the calculation respond.</p></div>
+        <div class="hero-note"><span class="small-dot"></span>All market inputs on this page are illustrative.</div>
+      </div>
+    </section>
+
+    <section id="overview" class="wrap section-anchor project-overview">
+      <div class="section-heading"><div><p class="eyebrow">THE PROJECT AT A GLANCE</p><h2>Financial logic.<br>Engineering you can inspect.</h2></div><p>Data, calculations and safeguards.<br><span class="muted">Explore the system through working software.</span></p></div>
+      <div class="capability-map" aria-label="Core research project and interactive lab">
+        <div class="map-heading"><h3>Core research project</h3><span>Python · PowerShell</span></div>
+        <div class="foundation-grid">
+          <article><span class="map-category">DATA</span><h3>Know the instrument</h3><p>Exchange-file normalization, expiry and contract context, stale-price guards.</p><code>NSE derivatives data</code></article>
+          <article><span class="map-category">MODELS</span><h3>Calculate value & risk</h3><p>Black-Scholes pricing, implied volatility, Greeks and parity-implied forwards.</p><code>Options research</code></article>
+          <article><span class="map-category">PORTFOLIO</span><h3>Control exposure</h3><p>Capital allocation, pending-entry reservations and paper-trade reconciliation.</p><code>Portfolio controls</code></article>
+          <article><span class="map-category">OPERATIONS</span><h3>Keep workflows reliable</h3><p>Scheduled jobs, data-quality checks, watchdogs and automated tests.</p><code>Local orchestration</code></article>
+        </div>
+        <div class="map-divider"><span>Explore the interactive lab</span></div>
+        <div class="demo-entry-grid">
+          <button type="button" data-demo-step="1"><span class="map-category">PRICING</span><strong>Change an assumption</strong><span>See the premium and Greeks respond.</span></button>
+          <button type="button" data-demo-step="2"><span class="map-category">VALIDATION</span><strong>Compare two methods</strong><span>Analytical value and Monte Carlo.</span></button>
+          <button type="button" data-demo-step="3"><span class="map-category">DEFINED OUTCOMES</span><strong>Shape a payoff</strong><span>Explore a buffer, a cap and component values.</span></button>
+          <button type="button" data-demo-step="4"><span class="map-category">DEPENDENCIES</span><strong>Reuse a calculation</strong><span>Watch position-only changes use the cache.</span></button>
+        </div>
+        <div class="map-footnote"><span>The browser lab brings the project’s quantitative ideas to life with pricing, simulation, payoff design and a calculation graph.</span><a class="text-link" href="#engineering">Explore the implementation</a></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="wrap section-anchor">
+      <div class="section-heading"><div><p class="eyebrow">THE PRICING LAB</p><h2>A model you can move.</h2></div><p>European options · Black–Scholes–Merton<br><span class="muted">Model units per underlying unit</span></p></div>
+      <div class="workbench">
+        <aside class="input-panel" aria-label="Option parameters">
+          <div class="panel-topline"><h3>Market & contract</h3><button id="reset-pricing" class="quiet-button" type="button">Reset</button></div>
+          <div class="segmented option-type" role="group" aria-label="Option type"><button type="button" data-type="call" aria-pressed="true">Call option</button><button type="button" data-type="put" aria-pressed="false">Put option</button></div>
+          <div id="pricing-controls"></div>
+          <details class="assumptions"><summary>What this model assumes <span>+</span></summary><p>European exercise, a continuous dividend yield, constant volatility and rates, and frictionless pricing. Values are theoretical mid-model values, without spreads or transaction costs.</p><p>At expiry and at the zero-volatility forward/strike kink, Greeks use explicit finite boundary conventions. These values are not reliable hedge ratios exactly at a kink.</p></details>
+        </aside>
+        <div class="output-panel">
+          <div class="price-head"><div><p class="eyebrow">MODEL PREMIUM / UNIT</p><div class="premium"><span id="premium-value">—</span><span class="premium-unit">units</span></div><p id="premium-context" class="muted"></p></div><div class="model-label"><span class="status-dot"></span>Analytical valuation<div id="input-summary">S 100 · K 100 · 365 days</div></div></div>
+          <div class="greek-row"><div><span>Delta <i>Δ</i></span><strong id="delta-value">—</strong><small>per spot unit</small></div><div><span>Gamma <i>Γ</i></span><strong id="gamma-value">—</strong><small>per spot unit²</small></div><div><span>Vega <i>ν</i></span><strong id="vega-value">—</strong><small>per 1 vol point</small></div><div><span>Theta <i>θ</i></span><strong id="theta-value">—</strong><small>per calendar day</small></div></div>
+          <div class="chart-shell dark-chart"><div class="chart-toolbar"><div class="chart-tabs" role="group" aria-label="Chart measure"><button type="button" data-chart="price" aria-pressed="true">Value</button><button type="button" data-chart="delta" aria-pressed="false">Delta</button><button type="button" data-chart="vega" aria-pressed="false">Vega</button></div><span class="chart-hint">Hover or tap to inspect</span></div><div id="price-chart" class="chart-container" aria-live="off"></div><div id="price-legend" class="chart-legend"></div></div>
+          <div class="explanation-line"><span class="explain-icon">i</span><p id="price-explainer">A call buys the right to purchase the underlying at the strike on expiry.</p></div>
+        </div>
+      </div>
+      <div class="iv-strip"><div><span class="eyebrow">REVERSE THE CALCULATION</span><h3>From market premium to implied volatility.</h3><p>Find the volatility that reproduces a quoted option price under the same model.</p></div><div class="iv-action"><label for="iv-premium">Observed premium <input id="iv-premium" type="number" min="0" step="0.01" value="10.4506"></label><button class="button secondary" id="solve-iv" type="button">Solve IV</button><div class="iv-result" aria-live="polite"><strong id="iv-value">20.00%</strong><span id="iv-status">Model-implied volatility</span></div></div></div>
+    </section>
+
+    <section id="simulation" class="wrap section-anchor section-space">
+      <div class="section-heading"><div><p class="eyebrow">SIMULATE THE UNCERTAINTY</p><h2>Many paths. One valuation.</h2></div><p>Risk-neutral geometric Brownian motion.<br><span class="muted">A simulation, not a forecast or a backtest.</span></p></div>
+      <div class="simulation-grid">
+        <div class="simulation-visual"><div class="surface-toolbar"><div><h3>Possible underlying paths</h3><span id="simulation-description" class="muted">20 displayed paths · seeded simulation</span></div><span id="sim-badge" class="badge">Ready</span></div><div id="simulation-chart" class="chart-container"></div><div class="simulation-footer"><span><i class="legend-line"></i>Simulated underlying</span><span id="simulation-seed">Seed 42</span></div></div>
+        <aside class="simulation-panel"><p class="eyebrow">MONTE CARLO ESTIMATE</p><div class="sim-price" id="mc-price">—</div><p id="mc-interval" class="muted">95% sampling interval</p><div class="comparison-row"><span>Analytical benchmark</span><strong id="mc-analytic">—</strong></div><div class="comparison-row"><span>Sampling standard error</span><strong id="mc-se">—</strong></div><label class="select-label" for="sample-count">Number of simulated paths<select id="sample-count"><option value="1000">1,000 paths</option><option value="2000" selected>2,000 paths</option><option value="10000">10,000 paths</option></select></label><button class="button primary" id="run-simulation" type="button">Run a new simulation</button><p class="small-copy" id="simulation-state">Each path uses the market inputs above. Discounted option payoffs are averaged to estimate today’s value.</p></aside>
+      </div>
+    </section>
+
+    <section id="structured" class="structured-section section-anchor section-space">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">STRUCTURED INVESTMENTS</p><h2>Shape the outcome.</h2></div><span class="badge extension-badge">Interactive payoff model</span></div>
+        <div class="structured-grid"><div class="structured-copy"><h3>A buffer below.<br>A cap above.</h3><p>Explore a simplified defined-outcome payoff: absorb an initial decline in exchange for limiting participation in a rally.</p><div class="control-group"><div class="control-label"><label for="buffer">Downside buffer</label><output id="buffer-value" for="buffer">10%</output></div><input id="buffer" type="range" min="0" max="30" step="1" value="10"></div><div class="control-group"><div class="control-label"><label for="cap">Upside cap</label><output id="cap-value" for="cap">15%</output></div><input id="cap" type="range" min="1" max="40" step="1" value="15"></div><div class="structured-pv"><div><span class="eyebrow">TODAY’S MODEL VALUE</span><strong id="structured-pv">—</strong></div><span>100-unit payoff reference<br>≠ assumed purchase price</span></div><p class="small-copy">Shares the spot, expiry, volatility, rate and dividend inputs above. Payoff terms use a fixed 100 underlying reference. Buffer protection applies only to the stated maturity payoff; fees and issuer credit are excluded.</p></div><div class="structured-visual"><div class="surface-toolbar"><h3>Payoff & present value</h3><span class="muted">100-unit reference</span></div><div id="structured-chart" class="chart-container"></div><div class="chart-legend light-legend"><span><i class="legend-line green"></i>Payoff at expiry</span><span><i class="legend-line amber"></i>Model value today</span><span><i class="legend-line dashed"></i>Underlying reference</span></div><div id="payoff-scenarios" class="scenario-grid"></div></div></div>
+        <details class="leg-details"><summary>See the building blocks <span>Bond + call spread − put</span></summary><div class="table-scroll"><table><thead><tr><th>Component</th><th>Quantity</th><th>Model value / unit</th><th>Contribution</th></tr></thead><tbody id="structured-legs"></tbody></table></div><p class="small-copy">The cash component pays 100 at maturity. The call spread caps gains; the short put restores downside below the buffer boundary. These are illustrative model marks, not executable quotes.</p></details>
+      </div>
+    </section>
+
+    <section id="architecture" class="wrap section-anchor section-space">
+      <div class="section-heading"><div><p class="eyebrow">DEPENDENCY-AWARE PRICING</p><h2>Change one input.<br>Recompute what depends on it.</h2></div><span class="badge extension-badge">Browser calculation graph</span></div>
+      <div class="dag-layout"><div class="dag-surface"><div class="surface-toolbar"><h3>The valuation graph</h3><span class="muted">Click a node to inspect</span></div><div class="dag-container" id="dag-container"><svg id="dag-connectors" aria-hidden="true"></svg><div class="dag-row dag-sources"><button type="button" class="dag-node" data-node="spot"><span>INPUT</span><strong>Spot</strong><em>—</em></button><button type="button" class="dag-node" data-node="curves"><span>INPUT</span><strong>Rates & time</strong><em>—</em></button><button type="button" class="dag-node" data-node="volatility"><span>INPUT</span><strong>Volatility</strong><em>—</em></button><button type="button" class="dag-node" data-node="contract"><span>INPUT</span><strong>Contract</strong><em>—</em></button></div><div class="dag-row dag-middle"><button type="button" class="dag-node" data-node="forward"><span>DERIVED</span><strong>Forward</strong><em>—</em></button><button type="button" class="dag-node model-node" data-node="valuation"><span>MODEL</span><strong>Option valuation</strong><em>—</em></button></div><div class="dag-row dag-outputs"><button type="button" class="dag-node" data-node="position"><span>INPUT</span><strong>Position</strong><em>10 units</em></button><button type="button" class="dag-node" data-node="portfolio"><span>OUTPUT</span><strong>Portfolio PV</strong><em>—</em></button><button type="button" class="dag-node" data-node="risk"><span>OUTPUT</span><strong>Portfolio risk</strong><em>—</em></button></div></div><div class="dag-legend"><span><i class="node-swatch recomputed"></i>Recomputed</span><span><i class="node-swatch"></i>Reused from cache</span></div></div><aside class="dag-panel"><p class="eyebrow">CHANGE A DEPENDENCY</p><div class="dag-actions"><button type="button" data-bump="spot">Spot +1%</button><button type="button" data-bump="volatility">Volatility +1 point</button><button type="button" data-bump="position">Position +1 unit <span>+</span></button><button type="button" data-bump="replay">Replay identical inputs</button></div><div class="dag-counts"><div><strong id="dag-computed">9</strong><span>recomputed</span></div><div><strong id="dag-cached">0</strong><span>cache hits</span></div></div><div class="node-inspector" aria-live="polite"><span class="eyebrow" id="node-title">OPTION VALUATION</span><p id="node-description"></p><code id="node-value"></code></div><p class="small-copy">This browser evaluator follows nine real dependencies. Change a market input or position to see which results update and which calculations are reused.</p></aside></div>
+    </section>
+
+    <section id="engineering" class="wrap section-anchor section-space engineering-section">
+      <div class="section-heading"><div><p class="eyebrow">BEHIND THE CHARTS</p><h2>Inside the project.</h2></div><p>Data pipelines, model checks<br><span class="muted">and portfolio controls.</span></p></div>
+      <p style="margin:0 0 1.5rem;line-height:1.6">Original research code: <a class="text-link" href="https://github.com/Shivam-Shandilya1/HFT-Microstructure-Engine" target="_blank" rel="noopener noreferrer">HFT-Microstructure-Engine ↗</a> <span class="muted">(private repository; access required). The browser lab is a standalone, illustrative companion.</span></p><div class="evidence-list">
+        <details open><summary><span class="evidence-number">01</span><span>Market data & instrument context</span><span class="evidence-badge">Core project</span><span class="expand-symbol">+</span></summary><div class="evidence-body"><p>Exchange bhavcopy normalization and contract context for expiry, strike, option type, settlement, volume and lot size. The project includes symbol handling and stale or untraded-price guards.</p><code>fno/data/nse_fo_bhavcopy.py<br>fno/ops/expiry_book_symbols.py</code></div></details>
+        <details><summary><span class="evidence-number">02</span><span>Pricing & quantitative analytics</span><span class="evidence-badge">Core project</span><span class="expand-symbol">+</span></summary><div class="evidence-body"><p>Black–Scholes functions, bisection IV, Greeks and parity-implied forwards support options research. The companion browser lab includes explicit dividend inputs and finite expiry and zero-volatility boundary conventions.</p><code>fno/research/iv_engine.py<br>fno/research/chain_series.py</code></div></details>
+        <details><summary><span class="evidence-number">03</span><span>Portfolio controls & trade workflows</span><span class="evidence-badge">Core project</span><span class="expand-symbol">+</span></summary><div class="evidence-body"><p>Shared-capital allocation, exposure limits, reservations for pending entries, paper-trade planning and reconciliation. The portfolio aggregation on this page is an illustrative position in one option.</p><code>engine/portfolio_allocator.py<br>fno/ops/mpc_paper_trade.py</code></div></details>
+        <details><summary><span class="evidence-number">04</span><span>Scheduling, monitoring & data quality</span><span class="evidence-badge">Core project</span><span class="expand-symbol">+</span></summary><div class="evidence-body"><p>Local scheduled workflows, task-status dashboards, recording-coverage checks and watchdog alerts. Watchdog configuration supports Slack alerts for workflows that need attention.</p><code>ops/Register-HFTTasks.ps1<br>ops/a5_capture_watchdog.ps1<br>scripts/build_ops_dashboard.py</code></div></details>
+        <details><summary><span class="evidence-number">05</span><span>Model validation & reproducibility</span><span class="evidence-badge">Core project + lab</span><span class="expand-symbol">+</span></summary><div class="evidence-body"><p>The core project tests parity, implied-volatility round trips, Greeks and point-in-time data. The browser lab has 29 tests covering valuation boundaries, simulation, structured payoffs and dependency caching. A seeded simulation and exportable snapshots make calculations reproducible.</p><code>tests/test_fno_foundation.py<br>tests/test_signal_input_integrity.py<br>Browser lab: quant.mjs · pricing-graph.mjs</code></div></details>
+      </div>
+      <div class="integrity-note"><span class="integrity-icon">✓</span><div><h3>Inspect the inputs. Reproduce the result.</h3><p>Core project: Python and PowerShell research workflows. Interactive lab: browser models, simulation and cached dependencies. Charts use illustrative inputs; exported snapshots record the inputs and completed calculations.</p></div><button class="button secondary" id="export-snapshot" type="button">Export this snapshot</button></div>
+      <details class="methodology"><summary>Methodology & reference reading <span>+</span></summary><div class="method-grid"><div><h3>Conventions</h3><p>ACT/365 time, continuously compounded rates and dividends, annualized volatility. Vega and rho are per percentage point; theta is per calendar day. Monte Carlo uses a seeded risk-neutral process and reports sampling error only. A model confidence interval does not cover market or model uncertainty.</p></div><div><h3>Primary references</h3><ul><li><a href="https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/mit18_642_f24_lec21.pdf" target="_blank" rel="noopener noreferrer">MIT — Risk-neutral valuation</a></li><li><a href="https://www.implementingquantlib.com/2023/11/black-scholes.html" target="_blank" rel="noopener noreferrer">QuantLib — Models and pricing engines</a></li><li><a href="https://strata.opengamma.io/apidocs/com/opengamma/strata/calc/runner/CalculationFunction.html" target="_blank" rel="noopener noreferrer">OpenGamma — Calculation dependencies</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1415726/000121390025009021/ea0228276-01_497.htm" target="_blank" rel="noopener noreferrer">Issuer prospectus — Defined-outcome mechanics</a></li></ul></div></div></details>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">∿</span><span>HFT<span class="brand-light"> / QUANT LAB</span></span></a><p>Research explained through working software.</p><a href="#top" class="text-link">Back to top</a></footer>
+  <aside id="demo-tour" class="tour-panel" aria-label="Guided project demonstration" hidden>
+    <div class="tour-progress"><span id="tour-count">1 / 6</span><span>GUIDED DEMO</span></div>
+    <div class="tour-copy" aria-live="polite"><strong id="tour-title"></strong><p id="tour-description"></p></div>
+    <div class="tour-actions"><button id="tour-prev" class="button secondary" type="button">Previous</button><button id="tour-next" class="button primary" type="button">Next</button><button id="tour-close" class="quiet-button" type="button" aria-label="Close guided demo">Close</button></div>
+  </aside>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Enable JavaScript to use the interactive pricing and simulation controls.</div></noscript>
+<script>
+(() => {
+const quant = (() => {
+
+const DAYS_PER_YEAR = 365
+const PERCENTAGE_POINT = 0.01
+const NORMAL_DENSITY_AT_ZERO = 1 / Math.sqrt(2 * Math.PI)
+
+function normalCdf(value) {
+  const halfSquare = value * value / 2
+  if (halfSquare === 0) return 0.5
+  if (halfSquare === Infinity) return value < 0 ? 0 : 1
+
+  // The normal integral reduces to the regularized incomplete gamma at shape 1/2.
+  const scale = Math.exp(-halfSquare) * Math.sqrt(halfSquare / Math.PI)
+  if (halfSquare < 1.5) {
+    let term = 2
+    let series = term
+    for (let index = 1; index <= 100; index += 1) {
+      term *= halfSquare / (index + 0.5)
+      series += term
+      if (term <= Number.EPSILON * series) break
+    }
+    const probabilityFromCenter = scale * series / 2
+    return value < 0 ? 0.5 - probabilityFromCenter : 0.5 + probabilityFromCenter
+  }
+
+  // Compute the tail directly to preserve small negative-tail probabilities.
+  let denominator = halfSquare + 0.5
+  let previousNumerator = 1e300
+  let reciprocal = 1 / denominator
+  let fraction = reciprocal
+  for (let index = 1; index <= 100; index += 1) {
+    const coefficient = -index * (index - 0.5)
+    denominator += 2
+    reciprocal = 1 / (denominator + coefficient * reciprocal)
+    previousNumerator = denominator + coefficient / previousNumerator
+    const multiplier = previousNumerator * reciprocal
+    fraction *= multiplier
+    if (Math.abs(multiplier - 1) <= Number.EPSILON) break
+  }
+  const tail = scale * fraction / 2
+  return value < 0 ? tail : 1 - tail
+}
+
+function optionMarket(underlying, strike, time, rate, assetYield, type) {
+  if (!Number.isFinite(underlying) || underlying <= 0) {
+    throw new RangeError('Spot or forward must be a positive finite number.')
+  }
+  if (!Number.isFinite(strike) || strike <= 0) {
+    throw new RangeError('Strike must be a positive finite number.')
+  }
+  if (!Number.isFinite(time) || time < 0) {
+    throw new RangeError('Time must be a nonnegative finite number.')
+  }
+  if (!Number.isFinite(rate) || !Number.isFinite(assetYield)) {
+    throw new RangeError('Rate and dividend yield must be finite numbers.')
+  }
+  if (type !== 'call' && type !== 'put') {
+    throw new RangeError('Option type must be call or put.')
+  }
+
+  const sign = type === 'call' ? 1 : -1
+  const discount = Math.exp(-rate * time)
+  const assetDiscount = Math.exp(-assetYield * time)
+  const forward = time === 0 ? underlying : underlying * Math.exp((rate - assetYield) * time)
+  const discountedStrike = strike * discount
+  const discountedUnderlying = underlying * assetDiscount
+  if (![forward, discount, assetDiscount, discountedStrike, discountedUnderlying].every(Number.isFinite)) {
+    throw new RangeError('The forward or discounted amounts are outside the numeric range.')
+  }
+
+  const relativeDifference = (underlying - strike) / strike
+  const logRatio = Math.abs(relativeDifference) < 0.5
+    ? Math.log1p(relativeDifference)
+    : Math.log(underlying) - Math.log(strike)
+  const logForwardRatio = time === 0 ? logRatio : logRatio + (rate - assetYield) * time
+  return {
+    underlying, time, rate, assetYield, sign, discount, assetDiscount, forward,
+    discountedStrike, discountedUnderlying, logForwardRatio,
+    intrinsic: Math.max(0, sign * (underlying - strike))
+  }
+}
+
+function optionValue(market, vol, fixedForward = false) {
+  if (!Number.isFinite(vol) || vol < 0) {
+    throw new RangeError('Volatility must be a nonnegative finite number.')
+  }
+  const {
+    underlying, time, rate, assetYield, sign, discount, assetDiscount, forward,
+    discountedStrike, discountedUnderlying, logForwardRatio, intrinsic
+  } = market
+  const rootTime = Math.sqrt(time)
+  const standardDeviation = vol * rootTime
+  const parity = discountedUnderlying - discountedStrike
+  let price
+  let exerciseWeight
+  let strikeWeight
+  let density = 0
+  let gamma = 0
+
+  if (standardDeviation === 0) {
+    price = Math.max(0, sign * parity)
+    // Discounting each leg can move an exactly ATM forward by a few ULPs.
+    const roundingTolerance = time === 0 ? 0
+      : 2 * Number.EPSILON * Math.max(discountedUnderlying, discountedStrike)
+    if (Math.abs(parity) <= roundingTolerance) {
+      exerciseWeight = 0.5
+      density = NORMAL_DENSITY_AT_ZERO
+    } else {
+      exerciseWeight = sign * parity > 0 ? 1 : 0
+    }
+    strikeWeight = exerciseWeight
+  } else {
+    const scaledMoneyness = logForwardRatio / standardDeviation
+    const d1 = scaledMoneyness + standardDeviation / 2
+    const d2 = scaledMoneyness - standardDeviation / 2
+    exerciseWeight = normalCdf(sign * d1)
+    strikeWeight = normalCdf(sign * d2)
+    density = NORMAL_DENSITY_AT_ZERO * Math.exp(-d1 * d1 / 2)
+    gamma = assetDiscount * density / standardDeviation / underlying
+
+    // Use the out-of-the-money side and parity to avoid cancellation in the time value.
+    const outOfMoneySign = parity > 0 ? -1 : 1
+    const timeValue = outOfMoneySign === sign
+      ? sign * (discountedUnderlying * exerciseWeight - discountedStrike * strikeWeight)
+      : outOfMoneySign * (discountedUnderlying * normalCdf(outOfMoneySign * d1)
+        - discountedStrike * normalCdf(outOfMoneySign * d2))
+    price = Math.max(0, sign * parity) + Math.max(0, timeValue)
+  }
+
+  const delta = sign * assetDiscount * exerciseWeight
+  if (time === 0) {
+    return { price: intrinsic, delta, gamma: 0, vega: 0, theta: 0, rho: 0, intrinsic, forward, discount }
+  }
+
+  const thetaPerYear = sign * (assetYield * discountedUnderlying * exerciseWeight
+    - rate * discountedStrike * strikeWeight) - discountedUnderlying * density * (vol / (2 * rootTime))
+  const rho = fixedForward ? -time * price : sign * time * (discountedStrike * strikeWeight)
+  return {
+    price, delta, gamma,
+    vega: discountedUnderlying * density * rootTime * PERCENTAGE_POINT,
+    theta: thetaPerYear / DAYS_PER_YEAR,
+    rho: rho * PERCENTAGE_POINT,
+    intrinsic, forward, discount
+  }
+}
+
+function bs({ spot, strike, time, vol, rate = 0, dividend = 0, type = 'call' }) {
+  return optionValue(optionMarket(spot, strike, time, rate, dividend, type), vol)
+}
+
+function black76({ forward, strike, time, vol, rate = 0, type = 'call' }) {
+  return optionValue(optionMarket(forward, strike, time, rate, rate, type), vol, true)
+}
+
+function impliedVol(price, { spot, strike, time, rate = 0, dividend = 0, type = 'call' }) {
+  const market = optionMarket(spot, strike, time, rate, dividend, type)
+  const { sign, discountedUnderlying, discountedStrike } = market
+  const lowerBound = Math.max(0, sign * (discountedUnderlying - discountedStrike))
+  const upperBound = sign === 1 ? discountedUnderlying : discountedStrike
+  if (!Number.isFinite(price) || time === 0 || price < lowerBound || price >= upperBound) {
+    return null
+  }
+  if (price === lowerBound) return 0
+
+  let low = 0
+  let high = 1
+  while (optionValue(market, high).price < price) {
+    if (high === Number.MAX_VALUE) return null
+    low = high
+    high = Math.min(Number.MAX_VALUE, high * 2)
+  }
+
+  for (let iteration = 0; iteration < 100; iteration += 1) {
+    const mid = low + (high - low) / 2
+    const modelPrice = optionValue(market, mid).price
+    if (modelPrice === price || mid === low || mid === high) return mid
+    if (modelPrice < price) {
+      low = mid
+    } else {
+      high = mid
+    }
+  }
+  return low + (high - low) / 2
+}
+
+function seededNormal(seed) {
+  let state = seed
+  let spare
+  function uniform() {
+    state = (state + 0x6d2b79f5) >>> 0
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1)
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61)
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 0x100000000
+  }
+  return () => {
+    if (spare !== undefined) {
+      const value = spare
+      spare = undefined
+      return value
+    }
+
+    const radius = Math.sqrt(-2 * Math.log1p(-uniform()))
+    const angle = 2 * Math.PI * uniform()
+    spare = radius * Math.sin(angle)
+    return radius * Math.cos(angle)
+  }
+}
+
+function monteCarlo(
+  { spot, strike, time, vol, rate = 0, dividend = 0, type = 'call' },
+  { paths: sampleCount = 2000, steps = 60, seed = 42, displayPaths = 20 } = {}
+) {
+  if (!Number.isSafeInteger(sampleCount) || sampleCount < 2) {
+    throw new RangeError('At least two paths are required to estimate sampling error.')
+  }
+  if (!Number.isSafeInteger(steps) || steps < 1) {
+    throw new RangeError('Steps must be a positive integer.')
+  }
+  if (!Number.isSafeInteger(displayPaths) || displayPaths < 0) {
+    throw new RangeError('Displayed paths must be a nonnegative integer.')
+  }
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+    throw new RangeError('Seed must be an unsigned 32-bit integer.')
+  }
+
+  const market = optionMarket(spot, strike, time, rate, dividend, type)
+  const analytic = optionValue(market, vol).price
+  const stepTime = time / steps
+  const diffusion = vol * Math.sqrt(stepTime)
+  const drift = (rate - dividend) * stepTime - diffusion ** 2 / 2
+  const normal = seededNormal(seed)
+  const paths = new Array(Math.min(displayPaths, sampleCount))
+  const terminals = new Array(sampleCount)
+  let price = 0
+  let sumSquaredDifferences = 0
+
+  for (let index = 0; index < sampleCount; index += 1) {
+    const path = index < paths.length ? [spot] : null
+    let logGrowth = 0
+    for (let step = 1; step <= steps; step += 1) {
+      if (diffusion > 0) {
+        logGrowth += drift + diffusion * normal()
+      } else if (time > 0) {
+        logGrowth = (rate - dividend) * (time * (step / steps))
+      }
+      if (path) path.push(spot * Math.exp(logGrowth))
+    }
+    const terminal = spot * Math.exp(logGrowth)
+    if (path) paths[index] = path
+    terminals[index] = terminal
+
+    // Welford's running sample variance uses all independent discounted payoffs.
+    const discountedPayoff = market.discount * Math.max(0, market.sign * (terminal - strike))
+    const difference = discountedPayoff - price
+    price += difference / (index + 1)
+    sumSquaredDifferences += difference * (discountedPayoff - price)
+  }
+
+  const standardError = Math.sqrt(sumSquaredDifferences / (sampleCount - 1) / sampleCount)
+  const margin = 1.96 * standardError
+  return { price, standardError, ciLow: price - margin, ciHigh: price + margin, paths, terminals, sampleCount, analytic }
+}
+
+function structuredTerms({ reference = 100, cap = 0.15, buffer = 0.1 } = {}) {
+  if (!Number.isFinite(reference) || reference <= 0) {
+    throw new RangeError('Reference must be a positive finite number.')
+  }
+  if (!Number.isFinite(cap) || cap < 0) {
+    throw new RangeError('Cap must be a nonnegative finite fraction.')
+  }
+  if (!Number.isFinite(buffer) || buffer < 0 || buffer > 1) {
+    throw new RangeError('Buffer must be a fraction from zero to one.')
+  }
+
+  const maximumGain = reference * cap
+  const capStrike = reference + maximumGain
+  if (!Number.isFinite(capStrike)) {
+    throw new RangeError('The cap strike is outside the numeric range.')
+  }
+  return { reference, maximumGain, capStrike, bufferStrike: reference - reference * buffer }
+}
+
+function structuredPayoff(terminal, terms) {
+  if (!Number.isFinite(terminal) || terminal < 0) {
+    throw new RangeError('Terminal level must be a nonnegative finite number.')
+  }
+
+  const { reference, maximumGain, bufferStrike } = structuredTerms(terms)
+  const gain = Math.min(Math.max(0, terminal - reference), maximumGain)
+  const unbufferedLoss = Math.max(0, bufferStrike - terminal)
+  return reference + gain - unbufferedLoss
+}
+
+function structuredPrice({ spot, time, vol, rate = 0, dividend = 0 }, terms) {
+  const { reference, capStrike, bufferStrike } = structuredTerms(terms)
+  const market = { spot, time, vol, rate, dividend }
+  const referenceCall = bs({ ...market, strike: reference, type: 'call' })
+  const capCall = bs({ ...market, strike: capStrike, type: 'call' })
+  const bufferPut = bufferStrike === 0
+    ? { price: 0, delta: 0, gamma: 0, vega: 0, theta: 0 }
+    : bs({ ...market, strike: bufferStrike, type: 'put' })
+  const bondPrice = reference * referenceCall.discount
+  const bondTheta = rate * bondPrice / DAYS_PER_YEAR
+  const pieces = [
+    { label: 'Zero-coupon bond', quantity: 1, price: bondPrice },
+    { label: 'Reference call', quantity: 1, price: referenceCall.price },
+    { label: 'Cap call', quantity: -1, price: capCall.price },
+    { label: 'Buffer put', quantity: -1, price: bufferPut.price }
+  ]
+  return {
+    price: bondPrice + (referenceCall.price - capCall.price) - bufferPut.price,
+    delta: referenceCall.delta - capCall.delta - bufferPut.delta,
+    gamma: referenceCall.gamma - capCall.gamma - bufferPut.gamma,
+    vega: referenceCall.vega - capCall.vega - bufferPut.vega,
+    theta: bondTheta + referenceCall.theta - capCall.theta - bufferPut.theta,
+    legs: pieces.map((leg) => ({ ...leg, contribution: leg.quantity * leg.price }))
+  }
+}
+
+return { bs, black76, impliedVol, monteCarlo, structuredPayoff, structuredPrice };
+})();
+const presentation = (() => {
+
+// Display and valuation must use the same precision and sampling conventions.
+function normalizeControlValue(control, value) {
+  const bounded = Math.max(control.min, Math.min(control.max, value));
+  return Number((Math.round(bounded / control.step) * control.step).toFixed(control.digits));
+}
+
+function samplingUncertainty(result, params) {
+  if (params.time === 0 || params.vol === 0) {
+    return { status: 'deterministic', standardError: 0, interval95: [result.price, result.price] };
+  }
+  // A finite random sample with no payoff variation does not prove zero risk.
+  if (!(result.standardError > 0)) {
+    return { status: 'unestimated', standardError: null, interval95: null };
+  }
+  return { status: 'estimated', standardError: result.standardError, interval95: [result.ciLow, result.ciHigh] };
+}
+
+return { normalizeControlValue, samplingUncertainty };
+})();
+const pricingGraph = (() => {
+const { bs } = quant;
+
+const dependencies = {
+  spot: [], curves: [], volatility: [], contract: [],
+  forward: ['spot', 'curves'],
+  valuation: ['forward', 'curves', 'volatility', 'contract'],
+  position: [], portfolio: ['valuation', 'position'], risk: ['valuation', 'position'],
+};
+
+function carryGrowth({ rate, dividend, time }) {
+  return time === 0 ? 1 : Math.exp((rate - dividend) * time);
+}
+
+class PricingGraph {
+  constructor() { this.cache = new Map(); }
+
+  evaluate(params, quantity = 10) {
+    if (!Number.isFinite(quantity)) throw new RangeError('Position must be finite.');
+    const { rate = 0, dividend = 0, time } = params;
+    const source = {
+      spot: params.spot,
+      curves: { rate, dividend, time },
+      volatility: params.vol,
+      contract: { strike: params.strike, type: params.type },
+      position: quantity,
+    };
+    const values = {}, recomputed = [], cached = [];
+    for (const [id, deps] of Object.entries(dependencies)) {
+      const signature = JSON.stringify(deps.length ? deps.map(dep => values[dep]) : source[id]);
+      const previous = this.cache.get(id);
+      if (previous?.signature === signature) {
+        values[id] = previous.value;
+        cached.push(id);
+        continue;
+      }
+      let value;
+      if (!deps.length) value = source[id];
+      else if (id === 'forward') value = values.spot * carryGrowth(values.curves);
+      else if (id === 'valuation') {
+        // Undo carry so the pricer reports sensitivities to spot.
+        const spot = values.forward / carryGrowth(values.curves);
+        value = bs({ spot, ...values.curves, ...values.contract, vol: values.volatility });
+      } else if (id === 'portfolio') value = values.valuation.price * values.position;
+      else value = { delta: values.valuation.delta * values.position, vega: values.valuation.vega * values.position };
+      values[id] = value;
+      this.cache.set(id, { signature, value });
+      recomputed.push(id);
+    }
+    return { values, recomputed, cached };
+  }
+}
+
+return { dependencies, PricingGraph };
+})();
+const tour = (() => {
+
+const tourSteps = [
+  { id: 'valuation', title: 'Price a future right today', description: 'A call gives the right to buy at 100 in one year. With these illustrative inputs, its model value is 10.4506 units.' },
+  { id: 'volatility', title: 'Change the uncertainty', description: 'Volatility is now 30%, up from 20%. The same contract is worth 14.2313 units. Price and risk respond to the changed assumption.' },
+  { id: 'simulation', title: 'Check a second valuation method', description: 'The baseline is restored. Seed 42 generates 2,000 risk-neutral paths; their discounted payoffs estimate the same option value.' },
+  { id: 'structure', title: 'Design the maturity payoff', description: 'A 10% buffer absorbs an initial decline; a 15% cap limits upside. Compare the expiry payoff, current value and component legs.' },
+  { id: 'dependencies', title: 'Change quantity, reuse the model result', description: 'Position moved from 10 to 11 units. Only three nodes recompute; six use cached results. Try replaying identical inputs.' },
+  { id: 'engineering', title: 'Look inside the project', description: 'Explore the data pipeline, model tests, portfolio controls and local operations. Each module shows what it does and where it lives in the project.' },
+];
+
+function setupTour(applyScenario) {
+  const panel = document.getElementById('demo-tour');
+  const previous = document.getElementById('tour-prev');
+  const next = document.getElementById('tour-next');
+  let index = 0, request = 0;
+  async function show(step) {
+    index = Math.max(0, Math.min(tourSteps.length - 1, step));
+    const activeRequest = ++request, entry = tourSteps[index];
+    panel.hidden = false;
+    document.body.classList.add('tour-open');
+    document.getElementById('tour-count').textContent = `${index + 1} / ${tourSteps.length}`;
+    document.getElementById('tour-title').textContent = entry.title;
+    document.getElementById('tour-description').textContent = entry.description;
+    previous.disabled = true; next.disabled = true;
+    try {
+      const target = await applyScenario(entry.id, () => activeRequest === request && !panel.hidden);
+      if (activeRequest !== request || panel.hidden) return;
+      document.getElementById(target)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    } finally {
+      if (activeRequest === request && !panel.hidden) {
+        previous.disabled = index === 0;
+        next.disabled = false;
+        next.textContent = index === tourSteps.length - 1 ? 'Finish tour' : 'Next';
+      }
+    }
+  }
+  function close() { request += 1; panel.hidden = true; document.body.classList.remove('tour-open'); }
+  document.getElementById('start-demo').addEventListener('click', () => show(0));
+  document.querySelectorAll('[data-demo-step]').forEach(button => button.addEventListener('click', () => show(Number(button.dataset.demoStep))));
+  previous.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => index === tourSteps.length - 1 ? close() : show(index + 1));
+  document.getElementById('tour-close').addEventListener('click', close);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) close(); });
+}
+
+return { tourSteps, setupTour };
+})();
+(() => {
+const { bs, impliedVol, monteCarlo, structuredPayoff, structuredPrice } = quant;
+const { PricingGraph, dependencies } = pricingGraph;
+const { normalizeControlValue, samplingUncertainty } = presentation;
+const { setupTour } = tour;
+
+
+
+
+const $ = id => document.getElementById(id);
+const defaults = { spot: 100, strike: 100, time: 1, vol: .2, rate: .05, dividend: 0, type: 'call' };
+const params = { ...defaults };
+const product = { reference: 100, cap: .15, buffer: .10 };
+const graph = new PricingGraph();
+let chartMeasure = 'price', quantity = 10, selectedNode = 'valuation', graphResult, pricingResult;
+let simulationResult = null, simulationParams = null, simulationSeed = 42, simulationStale = false;
+let simulationMetadata = null, simulationUncertainty = null;
+let toastTimer, resizeTimer, simulationRunning = false;
+let simulationJob = Promise.resolve();
+
+const f = (n, digits = 2) => Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : '—';
+const signed = (n, digits = 1) => (n > 0 ? '+' : '') + f(n, digits);
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const moneyTick = n => Math.abs(n) >= 10000 ? f(n / 1000, 0) + 'k' : Math.abs(n) >= 1000 ? f(n, 0) : Math.abs(n) >= 10 ? f(n, 0) : f(n, Math.abs(n) < 1 && n !== 0 ? 2 : 1);
+
+const controls = [
+  { key: 'spot', label: 'Underlying price', min: 40, max: 180, step: .01, digits: 2, unit: 'units', minLabel: '40', maxLabel: '180' },
+  { key: 'strike', label: 'Strike price', min: 40, max: 180, step: .01, digits: 2, unit: 'units', minLabel: '40', maxLabel: '180' },
+  { key: 'vol', label: 'Volatility', min: 0, max: 80, step: .1, digits: 1, factor: 100, unit: '%', minLabel: '0%', maxLabel: '80%' },
+  { key: 'time', label: 'Time to expiry', min: 0, max: 730, step: 1, digits: 0, factor: 365, unit: 'days', minLabel: 'Today', maxLabel: '2 years' },
+  { key: 'rate', label: 'Interest rate', min: -2, max: 15, step: .1, digits: 1, factor: 100, unit: '%', minLabel: '−2%', maxLabel: '15%' },
+  { key: 'dividend', label: 'Dividend yield', min: 0, max: 10, step: .1, digits: 1, factor: 100, unit: '%', minLabel: '0%', maxLabel: '10%' },
+];
+
+function buildControls() {
+  $('pricing-controls').innerHTML = controls.map(c => `<div class="control-group"><div class="control-label"><label for="${c.key}-range">${c.label}</label><div class="control-value"><input id="${c.key}-number" type="number" min="${c.min}" max="${c.max}" step="${c.step}" aria-label="${c.label} in ${c.unit}"><span>${c.unit}</span></div></div><input id="${c.key}-range" type="range" min="${c.min}" max="${c.max}" step="${c.step}" aria-label="${c.label}"><div class="range-limits"><span>${c.minLabel}</span><span>${c.maxLabel}</span></div></div>`).join('');
+  for (const c of controls) {
+    const range = $(c.key + '-range'), number = $(c.key + '-number');
+    range.addEventListener('input', () => updateParameter(c, Number(range.value)));
+    number.addEventListener('input', () => {
+      if (number.value === '' || !Number.isFinite(number.valueAsNumber) || number.valueAsNumber < c.min || number.valueAsNumber > c.max) return;
+      updateParameter(c, number.valueAsNumber);
+    });
+    number.addEventListener('change', () => {
+      const value = Number.isFinite(number.valueAsNumber) ? number.valueAsNumber : params[c.key] * (c.factor || 1);
+      updateParameter(c, clamp(value, c.min, c.max));
+    });
+  }
+}
+
+function updateParameter(control, displayValue) {
+  const value = normalizeControlValue(control, displayValue) / (control.factor || 1);
+  if (params[control.key] === value) { syncControls(); return; }
+  params[control.key] = value;
+  refresh();
+}
+
+function setRangeProgress(range) {
+  range.style.setProperty('--progress', ((Number(range.value) - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100) + '%');
+}
+
+function syncControls() {
+  for (const c of controls) {
+    const value = normalizeControlValue(c, params[c.key] * (c.factor || 1));
+    $(c.key + '-range').value = value;
+    $(c.key + '-number').value = value;
+    setRangeProgress($(c.key + '-range'));
+  }
+  document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === params.type)));
+}
+
+function announce(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('visible'), 3200);
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const element = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attrs || {})) element.setAttribute(key, String(value));
+  if (text != null) element.textContent = text;
+  if (parent) parent.appendChild(element);
+  return element;
+}
+
+function drawChart(target, options) {
+  const { series, dark = false, xLabel, yLabel, marker, referenceLines = [], band, description, yZero = false, hoverCount } = options;
+  const width = Math.max(240, Math.floor(target.clientWidth));
+  const height = options.height || (width < 420 ? 260 : 292);
+  const margin = { top: 25, right: 17, bottom: 54, left: width < 380 ? 48 : 57 };
+  const pw = width - margin.left - margin.right, ph = height - margin.top - margin.bottom;
+  const colors = dark ? { text: '#b6c8b1', grid: '#2e4035', line: '#50664e', guide: '#9cb58e' } : { text: '#6c7e62', grid: '#d9e1d0', line: '#b0bea2', guide: '#7d9969' };
+  const all = series.flatMap(s => s.data).filter(d => Number.isFinite(d.x) && Number.isFinite(d.y));
+  if (!all.length) { target.textContent = 'No finite values for this scenario.'; return; }
+  let xmin = Math.min(...all.map(d => d.x)), xmax = Math.max(...all.map(d => d.x));
+  let ymin = Math.min(...all.map(d => d.y)), ymax = Math.max(...all.map(d => d.y));
+  if (yZero) ymin = Math.min(0, ymin);
+  if (xmin === xmax) xmax = xmin + 1;
+  const pad = Math.max((ymax - ymin) * .12, Math.abs(ymax) * .025, .02);
+  ymin = yZero && ymin >= 0 ? 0 : ymin - pad;
+  ymax += pad;
+  const sx = x => margin.left + (x - xmin) / (xmax - xmin) * pw;
+  const sy = y => margin.top + (ymax - y) / (ymax - ymin) * ph;
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': description, width, height });
+  el('title', {}, svg, description);
+  const defs = el('defs', {}, svg);
+  const clip = el('clipPath', { id: target.id + '-clip' }, defs);
+  el('rect', { x: margin.left, y: margin.top, width: pw, height: ph }, clip);
+  const ticks = width < 420 ? 4 : 6;
+  for (let i = 0; i <= 4; i++) {
+    const y = ymin + (ymax - ymin) * i / 4;
+    el('line', { x1: margin.left, y1: sy(y), x2: width - margin.right, y2: sy(y), stroke: colors.grid, 'stroke-width': 1 }, svg);
+    el('text', { x: margin.left - 9, y: sy(y) + 3, fill: colors.text, 'font-size': 9, 'font-family': 'DM Mono, monospace', 'text-anchor': 'end' }, svg, moneyTick(y));
+  }
+  for (let i = 0; i < ticks; i++) {
+    const x = xmin + (xmax - xmin) * i / (ticks - 1);
+    el('text', { x: sx(x), y: height - margin.bottom + 21, fill: colors.text, 'font-size': 9, 'font-family': 'DM Mono, monospace', 'text-anchor': i === 0 ? 'start' : i === ticks - 1 ? 'end' : 'middle' }, svg, options.xFormat ? options.xFormat(x) : moneyTick(x));
+  }
+  el('text', { x: margin.left, y: 12, fill: colors.text, 'font-size': 9, 'font-family': 'DM Sans, sans-serif' }, svg, yLabel);
+  el('text', { x: margin.left + pw / 2, y: height - 9, fill: colors.text, 'font-size': 9, 'font-family': 'DM Sans, sans-serif', 'text-anchor': 'middle' }, svg, xLabel);
+  const plot = el('g', { 'clip-path': `url(#${target.id}-clip)` }, svg);
+  if (band) {
+    const left = clamp(sx(band.from), margin.left, width - margin.right), right = clamp(sx(band.to), margin.left, width - margin.right);
+    el('rect', { x: left, y: margin.top, width: Math.max(0, right - left), height: ph, fill: dark ? '#87ac71' : '#94b67c', opacity: .10 }, plot);
+  }
+  for (const ref of referenceLines) {
+    if (ref.x < xmin || ref.x > xmax) continue;
+    el('line', { x1: sx(ref.x), y1: margin.top, x2: sx(ref.x), y2: height - margin.bottom, stroke: colors.line, 'stroke-width': 1, 'stroke-dasharray': '3 5' }, plot);
+    if (ref.label) el('text', { x: clamp(sx(ref.x) + 5, margin.left + 3, width - margin.right - 50), y: margin.top + 11, fill: colors.text, 'font-size': 8, 'font-family': 'DM Mono, monospace' }, plot, ref.label);
+  }
+  for (const s of series) {
+    const path = s.data.filter(d => Number.isFinite(d.y)).map((d, i) => `${i ? 'L' : 'M'}${sx(d.x).toFixed(2)},${sy(d.y).toFixed(2)}`).join(' ');
+    if (s.fill) el('path', { d: path + ` L${sx(s.data.at(-1).x)},${sy(ymin)} L${sx(s.data[0].x)},${sy(ymin)} Z`, fill: s.color, opacity: .055 }, plot);
+    el('path', { d: path, fill: 'none', stroke: s.color, 'stroke-width': s.strokeWidth || 2, 'stroke-dasharray': s.dash || '', opacity: s.opacity ?? 1, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, plot);
+  }
+  if (marker && Number.isFinite(marker.y)) {
+    el('line', { x1: sx(marker.x), x2: sx(marker.x), y1: sy(marker.y), y2: height - margin.bottom, stroke: colors.guide, 'stroke-width': 1, 'stroke-dasharray': '2 4' }, plot);
+    el('circle', { cx: sx(marker.x), cy: sy(marker.y), r: 4, fill: dark ? '#daedbc' : '#286445', stroke: dark ? '#14271f' : '#e9edde', 'stroke-width': 2 }, plot);
+  }
+  const guide = el('line', { y1: margin.top, y2: height - margin.bottom, stroke: colors.guide, 'stroke-width': 1, 'stroke-dasharray': '3 4', visibility: 'hidden' }, plot);
+  const tooltip = document.createElement('div'); tooltip.className = 'tooltip'; tooltip.hidden = true; tooltip.setAttribute('role', 'tooltip');
+  const hit = el('rect', { x: margin.left, y: margin.top, width: pw, height: ph, fill: 'transparent', tabindex: '0', role: 'slider', 'aria-label': 'Inspect chart values with the left and right arrow keys', 'aria-valuemin': xmin, 'aria-valuemax': xmax, 'aria-valuenow': marker?.x ?? xmin }, svg);
+  let inspectX = marker?.x ?? (xmin + xmax) / 2, pinned = false;
+  const interpolate = (data, x) => {
+    let lo = 0, hi = data.length - 1;
+    while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (data[mid].x < x) lo = mid; else hi = mid; }
+    const a = data[lo], b = data[hi];
+    return a.y + (b.y - a.y) * (b.x === a.x ? 0 : (x - a.x) / (b.x - a.x));
+  };
+  function inspect(x) {
+    inspectX = clamp(x, xmin, xmax); const px = sx(inspectX);
+    guide.setAttribute('x1', px); guide.setAttribute('x2', px); guide.setAttribute('visibility', 'visible');
+    hit.setAttribute('aria-valuenow', inspectX.toFixed(2));
+    const data = series.filter(s => s.hover !== false).slice(0, hoverCount || 4);
+    tooltip.replaceChildren();
+    const heading = document.createElement('strong'); heading.textContent = `${options.hoverXLabel || 'Underlying'} ${f(inspectX, 2)}`; tooltip.appendChild(heading);
+    for (const s of data) { const row = document.createElement('div'); const y = s.valueAt ? s.valueAt(inspectX) : interpolate(s.data, inspectX); row.textContent = `${s.label}: ${f(y, 4)}`; tooltip.appendChild(row); }
+    tooltip.hidden = false;
+    tooltip.style.left = clamp(px + 12, 4, width - Math.min(210, tooltip.offsetWidth) - 4) + 'px'; tooltip.style.top = '40px';
+  }
+  hit.addEventListener('pointermove', e => { if (pinned && e.pointerType !== 'mouse') return; const rect = svg.getBoundingClientRect(); inspect(xmin + ((e.clientX - rect.left) / rect.width * width - margin.left) / pw * (xmax - xmin)); });
+  hit.addEventListener('pointerleave', () => { if (!pinned) { tooltip.hidden = true; guide.setAttribute('visibility', 'hidden'); } });
+  hit.addEventListener('pointerdown', e => { pinned = e.pointerType !== 'mouse' ? !pinned : false; });
+  hit.addEventListener('focus', () => inspect(inspectX));
+  hit.addEventListener('blur', () => { tooltip.hidden = true; guide.setAttribute('visibility', 'hidden'); pinned = false; });
+  hit.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); inspect(inspectX + (e.key === 'ArrowRight' ? 1 : -1) * (xmax - xmin) / 50); } if (e.key === 'Escape') { tooltip.hidden = true; guide.setAttribute('visibility', 'hidden'); } });
+  target.replaceChildren(svg, tooltip);
+}
+
+function renderPricing() {
+  pricingResult = bs(params);
+  $('premium-value').textContent = f(pricingResult.price, 4);
+  $('premium-context').textContent = `Intrinsic ${f(pricingResult.intrinsic)} · Forward ${f(pricingResult.forward)}`;
+  $('input-summary').textContent = `S ${f(params.spot, 2)} · K ${f(params.strike, 2)} · ${f(params.time * 365, 0)} days`;
+  for (const greek of ['delta', 'gamma', 'vega', 'theta']) $(greek + '-value').textContent = f(pricingResult[greek], 4);
+  $('price-explainer').textContent = chartMeasure === 'price'
+    ? (params.type === 'call' ? 'A call buys the right to purchase at the strike on expiry. The curve shows its model value today.' : 'A put buys the right to sell at the strike on expiry. The curve shows its model value today.')
+    : chartMeasure === 'delta' ? 'Delta measures the local change in option value for a one-unit change in the underlying, holding other inputs fixed.'
+      : 'Vega measures the change in option value for one percentage point of volatility, such as 20% to 21%.';
+  renderPriceChart();
+}
+
+function renderPriceChart() {
+  const min = Math.max(1, Math.min(params.strike * .5, params.spot * .8));
+  const max = Math.max(params.strike * 1.5, params.spot * 1.2);
+  const xs = Array.from({ length: 141 }, (_, i) => min + (max - min) * i / 140);
+  const valueAt = x => bs({ ...params, spot: x })[chartMeasure];
+  const series = [{ label: chartMeasure === 'price' ? 'Model value' : chartMeasure === 'delta' ? 'Delta' : 'Vega / vol point', data: xs.map(x => ({ x, y: valueAt(x) })), color: '#c4e8a3', fill: true, valueAt }];
+  if (chartMeasure === 'price') series.push({ label: 'Expiry payoff', data: xs.map(x => ({ x, y: Math.max(params.type === 'call' ? x - params.strike : params.strike - x, 0) })), color: '#91a58a', dash: '4 5', strokeWidth: 1.2 });
+  drawChart($('price-chart'), { series, dark: true, xLabel: 'Underlying price (units)', yLabel: chartMeasure === 'price' ? 'Option value (units)' : chartMeasure === 'delta' ? 'Delta (per spot unit)' : 'Vega (per 1 vol point)', yZero: true, marker: { x: params.spot, y: pricingResult[chartMeasure] }, referenceLines: [{ x: params.strike, label: 'K ' + f(params.strike, 0) }], description: `${params.type} option ${chartMeasure} versus underlying, with the current scenario marked.` });
+  $('price-legend').innerHTML = chartMeasure === 'price' ? '<span><i class="legend-line"></i>Model value today</span><span><i class="legend-line dashed"></i>Payoff at expiry</span>' : `<span><i class="legend-line"></i>${chartMeasure === 'delta' ? 'Spot sensitivity' : 'Volatility sensitivity'}</span>`;
+}
+
+function solveIV() {
+  const value = $('iv-premium').valueAsNumber;
+  const iv = Number.isFinite(value) ? impliedVol(value, params) : null;
+  $('iv-value').textContent = iv == null ? '—' : f(iv * 100) + '%';
+  $('iv-status').textContent = iv == null ? (params.time === 0 ? 'IV is undefined at expiry.' : 'No finite IV within model price bounds.') : 'Model-implied volatility';
+}
+
+function renderStructured() {
+  $('buffer-value').textContent = f(product.buffer * 100, 0) + '%'; $('cap-value').textContent = f(product.cap * 100, 0) + '%';
+  setRangeProgress($('buffer')); setRangeProgress($('cap'));
+  const result = structuredPrice(params, product);
+  $('structured-pv').textContent = f(result.price, 4);
+  const xs = Array.from({ length: 151 }, (_, i) => 40 + i * .8);
+  const expiry = x => structuredPayoff(x, product), today = x => structuredPrice({ ...params, spot: x }, product).price;
+  drawChart($('structured-chart'), { series: [
+    { label: 'Payoff at expiry', data: xs.map(x => ({ x, y: expiry(x) })), color: '#286445', strokeWidth: 2.4, valueAt: expiry },
+    { label: 'Model value today', data: xs.map(x => ({ x, y: today(x) })), color: '#b48539', strokeWidth: 1.8, valueAt: today },
+    { label: 'Underlying reference', data: xs.map(x => ({ x, y: x })), color: '#8c9c7f', dash: '3 5', strokeWidth: 1 },
+  ], xLabel: 'Underlying level (100 starting reference)', yLabel: 'Payoff / value (units)', band: { from: 100 * (1 - product.buffer), to: 100 }, description: 'Buffered, capped product payoff and current model value compared with the underlying reference.' });
+  $('payoff-scenarios').innerHTML = [-30, -5, 8, 25].map(move => {
+    const payoff = expiry(100 + move), change = payoff - 100;
+    return `<div><span>Underlying ${signed(move, 0)}%</span><strong>${f(payoff, 0)}</strong><small>${signed(change, 0)}% vs 100 reference</small></div>`;
+  }).join('');
+  $('structured-legs').innerHTML = result.legs.map(leg => `<tr><td>${leg.label}</td><td>${signed(leg.quantity, 0)}</td><td>${f(leg.price, 4)}</td><td>${signed(leg.contribution, 4)}</td></tr>`).join('');
+}
+
+function markSimulationStale() {
+  if (!simulationResult) return;
+  simulationStale = JSON.stringify(simulationParams) !== JSON.stringify(params) || Number($('sample-count').value) !== simulationResult.sampleCount;
+  $('sim-badge').textContent = simulationStale ? 'Inputs changed' : 'Calculated';
+  $('sim-badge').classList.toggle('stale', simulationStale);
+  $('simulation-state').textContent = simulationStale
+    ? 'The chart and estimate belong to the previous snapshot. Run a new simulation to use the current inputs.'
+    : simulationUncertainty.status === 'unestimated'
+      ? 'No payoff variation was sampled. Uncertainty cannot be estimated from this run; a zero estimate does not establish a zero option value. Try more paths and compare the analytical benchmark.'
+      : simulationUncertainty.status === 'deterministic'
+        ? 'At expiry or zero volatility, the model payoff is deterministic. There is no sampling error; this does not measure market or model uncertainty.'
+        : 'Each path uses the market inputs above. Discounted option payoffs are averaged; the approximate interval measures sampling error only.';
+}
+
+function renderSimulationChart() {
+  if (!simulationResult) return;
+  if (simulationParams.time === 0) {
+    $('simulation-chart').innerHTML = `<div class="expiry-state"><span class="eyebrow">AT EXPIRY · 0 DAYS</span><strong>${f(simulationParams.spot, 2)}</strong><p>Underlying settlement level</p><span>No future path remains to simulate.<br>The option settles to its intrinsic value.</span></div>`;
+    return;
+  }
+  const values = simulationResult.paths;
+  drawChart($('simulation-chart'), { series: values.map((path, i) => ({ label: `Path ${i + 1}`, data: path.map((y, step) => ({ x: step / (path.length - 1) * simulationParams.time, y })), color: i === 0 ? '#34714c' : '#9aaf8a', opacity: i === 0 ? 1 : .40, strokeWidth: i === 0 ? 1.8 : .9, hover: i === 0 })), xLabel: 'Time from valuation (years)', yLabel: 'Underlying price (units)', xFormat: x => f(x, 2), hoverXLabel: 'Time / years', hoverCount: 1, description: `${values.length} displayed risk-neutral simulated underlying paths out of ${simulationResult.sampleCount}; not a market forecast.` });
+}
+
+function runSimulation(newSeed = true) {
+  if (simulationRunning) return simulationJob;
+  simulationRunning = true;
+  const button = $('run-simulation'); button.disabled = true; button.textContent = 'Calculating…';
+  const snapshot = { ...params }, count = Number($('sample-count').value);
+  if (newSeed) simulationSeed += 101;
+  const seed = simulationSeed;
+  simulationJob = new Promise(resolve => setTimeout(() => {
+    try {
+      simulationResult = monteCarlo(snapshot, { paths: count, steps: 60, seed, displayPaths: 20 });
+      simulationParams = snapshot;
+      simulationMetadata = { seed, steps: 60 };
+      simulationUncertainty = samplingUncertainty(simulationResult, snapshot);
+      $('mc-price').textContent = f(simulationResult.price, 4);
+      $('mc-interval').textContent = simulationUncertainty.status === 'unestimated'
+        ? 'Sampling interval unavailable · no payoff variation'
+        : simulationUncertainty.status === 'deterministic'
+          ? 'Deterministic payoff · no sampling interval needed'
+          : `Approx. 95% sampling interval ${f(simulationResult.ciLow, 3)} – ${f(simulationResult.ciHigh, 3)}`;
+      $('mc-analytic').textContent = f(simulationResult.analytic, 4);
+      $('mc-se').textContent = simulationUncertainty.status === 'unestimated' ? 'Not estimated' : f(simulationUncertainty.standardError, 4);
+      $('simulation-description').textContent = snapshot.time === 0 ? `Settled at expiry · S ${f(snapshot.spot, 2)} · 0 days` : `20 displayed / ${f(count, 0)} paths · S ${f(snapshot.spot, 2)} · vol ${f(snapshot.vol * 100, 1)}% · ${f(snapshot.time * 365, 0)} days`;
+      $('simulation-seed').textContent = `Seed ${seed} · reproducible`;
+      renderSimulationChart(); markSimulationStale();
+    } catch (error) { announce('Unable to calculate this scenario: ' + error.message); }
+    finally { simulationRunning = false; button.disabled = false; button.textContent = 'Run a new simulation'; resolve(); }
+  }, 30));
+  return simulationJob;
+}
+
+const descriptions = {
+  spot: 'The current underlying mark. A spot change propagates to the forward, option value and portfolio outputs.',
+  curves: 'Continuously compounded rate, dividend yield and time. Shared by the forward and option valuation.',
+  volatility: 'Annualized volatility. Changing it updates valuation and risk while preserving the cached forward.',
+  contract: 'The strike and call/put terms of the European option. Kept separate from market data.',
+  forward: 'Derived from spot and carry: F = S × exp((r − q) × T). Reused when only volatility changes.',
+  valuation: 'The BSM calculation consumes the numeric forward, curves, volatility and contract terms. Carry converts the forward to spot, preserving spot-based Greeks.',
+  position: 'Signed quantity of the illustrative option position. Changing quantity does not reprice the instrument.',
+  portfolio: 'Option model value × signed quantity. This example aggregates one instrument in model units.',
+  risk: 'Position-scaled spot Delta and Vega. A larger portfolio would retain separate underlying and currency risk buckets.',
+};
+
+function nodeLabel(id, values) {
+  const v = values[id];
+  if (id === 'spot') return f(v, 2);
+  if (id === 'curves') return `r ${f(v.rate * 100, 1)}% · ${f(v.time, 2)}y`;
+  if (id === 'volatility') return f(v * 100, 1) + '%';
+  if (id === 'contract') return `${v.type === 'call' ? 'Call' : 'Put'} · K ${f(v.strike, 2)}`;
+  if (id === 'forward') return f(v, 4);
+  if (id === 'valuation') return f(v.price, 4);
+  if (id === 'position') return `${f(v, 0)} units`;
+  if (id === 'portfolio') return f(v, 4);
+  return `Δ ${f(v.delta, 2)} · ν ${f(v.vega, 2)}`;
+}
+
+function renderGraph(evaluate = true) {
+  if (evaluate) graphResult = graph.evaluate(params, quantity);
+  if (!graphResult) return;
+  for (const node of document.querySelectorAll('[data-node]')) {
+    const id = node.dataset.node;
+    node.classList.toggle('recomputed', graphResult.recomputed.includes(id));
+    node.classList.toggle('selected', selectedNode === id);
+    node.setAttribute('aria-pressed', String(selectedNode === id));
+    node.querySelector('em').textContent = nodeLabel(id, graphResult.values);
+  }
+  $('dag-computed').textContent = graphResult.recomputed.length;
+  $('dag-cached').textContent = graphResult.cached.length;
+  $('node-title').textContent = document.querySelector(`[data-node="${selectedNode}"] strong`).textContent.toUpperCase();
+  $('node-description').textContent = descriptions[selectedNode];
+  $('node-value').textContent = nodeLabel(selectedNode, graphResult.values);
+  requestAnimationFrame(drawGraphEdges);
+}
+
+function drawGraphEdges() {
+  const parent = $('dag-container'), svg = $('dag-connectors'), parentRect = parent.getBoundingClientRect();
+  const width = parent.clientWidth, height = parent.clientHeight;
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`); svg.replaceChildren();
+  const defs = el('defs', {}, svg), marker = el('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#9ab18b' }, marker);
+  const bounds = id => {
+    const r = document.querySelector(`[data-node="${id}"]`).getBoundingClientRect();
+    return { x: r.left - parentRect.left, y: r.top - parentRect.top, w: r.width, h: r.height };
+  };
+  for (const [to, froms] of Object.entries(dependencies)) for (const from of froms) {
+    const a = bounds(from), b = bounds(to); let path;
+    if (Math.abs(a.y - b.y) < 10) {
+      if (from === 'forward') { const x1 = a.x + a.w, x2 = b.x, y1 = a.y + a.h / 2, y2 = b.y + b.h / 2; path = `M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`; }
+      else { const x1 = a.x + a.w / 2, x2 = b.x + b.w / 2, y1 = a.y + a.h, y2 = b.y + b.h, bend = Math.min(height - 2, Math.max(y1,y2) + (to === 'risk' ? 18 : 11)); path = `M${x1},${y1} C${x1},${bend} ${x2},${bend} ${x2},${y2}`; }
+    } else {
+      const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y;
+      const middle = y1 + (y2 - y1) * .5;
+      path = `M${x1},${y1} C${x1},${middle} ${x2},${middle} ${x2},${y2}`;
+    }
+    const active = graphResult?.recomputed.includes(to) && graphResult?.recomputed.includes(from);
+    el('path', { d: path, fill: 'none', stroke: active ? '#93af7c' : '#ced7c3', 'stroke-width': 1.1, 'marker-end': 'url(#arrow)' }, svg);
+  }
+}
+
+function refresh({ markStale = true } = {}) {
+  syncControls(); renderPricing(); renderStructured(); renderGraph(); solveIV();
+  if (markStale) markSimulationStale();
+}
+
+function exportSnapshot() {
+  const data = {
+    title: 'HFT Quant Lab — illustrative valuation snapshot',
+    exportedAt: new Date().toISOString(),
+    provenance: 'Synthetic inputs from the standalone showcase, not live market data or repository runtime results.',
+    conventions: { time: 'years ACT/365', rate: 'continuous annual fraction', dividend: 'continuous annual fraction', volatility: 'annual fraction', vega: 'per 1 percentage point', theta: 'per calendar day', currency: 'model units' },
+    optionInputs: { ...params }, optionValuation: bs(params),
+    structuredTerms: { ...product }, structuredValuation: structuredPrice(params, product),
+    illustrativePosition: { quantity, portfolioPV: graphResult.values.portfolio, risk: graphResult.values.risk },
+    simulation: simulationResult ? { inputs: simulationParams, staleForCurrentInputs: simulationStale, ...simulationMetadata, paths: simulationResult.sampleCount, price: simulationResult.price, uncertaintyStatus: simulationUncertainty.status, standardError: simulationUncertainty.standardError, confidenceInterval95: simulationUncertainty.interval95 } : null,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'hft-quant-snapshot.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  announce('Valuation snapshot exported. Inputs and model conventions are included.');
+}
+
+buildControls();
+document.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { if (params.type === b.dataset.type) return; params.type = b.dataset.type; refresh(); }));
+document.querySelectorAll('[data-chart]').forEach(b => b.addEventListener('click', () => { chartMeasure = b.dataset.chart; document.querySelectorAll('[data-chart]').forEach(t => t.setAttribute('aria-pressed', String(t === b))); renderPricing(); }));
+$('reset-pricing').addEventListener('click', () => { Object.assign(params, defaults); quantity = 10; $('iv-premium').value = '10.4506'; refresh(); announce('Market and contract inputs reset to the benchmark scenario.'); });
+$('solve-iv').addEventListener('click', solveIV);
+$('iv-premium').addEventListener('keydown', e => { if (e.key === 'Enter') solveIV(); });
+$('iv-premium').addEventListener('input', solveIV);
+$('run-simulation').addEventListener('click', () => runSimulation());
+$('sample-count').addEventListener('change', markSimulationStale);
+for (const id of ['buffer', 'cap']) $(id).addEventListener('input', () => { product[id] = Number($(id).value) / 100; renderStructured(); });
+document.querySelectorAll('[data-node]').forEach(b => b.addEventListener('click', () => { selectedNode = b.dataset.node; renderGraph(false); }));
+document.querySelectorAll('[data-bump]').forEach(b => b.addEventListener('click', () => {
+  const action = b.dataset.bump;
+  if (action === 'spot') { params.spot = Math.min(180, Math.round(params.spot * 1.01 * 100) / 100); refresh(); }
+  else if (action === 'volatility') { params.vol = Math.min(.8, Number((params.vol + .01).toFixed(4))); refresh(); }
+  else if (action === 'position') { quantity += 1; renderGraph(); }
+  else renderGraph();
+}));
+$('export-snapshot').addEventListener('click', exportSnapshot);
+refresh({ markStale: false });
+runSimulation(false);
+
+
+// The guided cases operate the same state and calculations as manual controls.
+setupTour(async (id, isCurrent) => {
+  await simulationJob;
+  if (!isCurrent()) return;
+  if (id === 'engineering') return 'engineering';
+  Object.assign(params, defaults);
+  Object.assign(product, { reference: 100, cap: .15, buffer: .10 });
+  quantity = 10; chartMeasure = 'price'; selectedNode = 'valuation';
+  $('buffer').value = 10; $('cap').value = 15; $('sample-count').value = '2000';
+  $('iv-premium').value = '10.4506';
+  document.querySelectorAll('[data-chart]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chart === 'price')));
+  graph.cache.clear(); refresh();
+  if (id === 'volatility') { params.vol = .3; refresh(); }
+  if (id === 'simulation') { simulationSeed = 42; await runSimulation(false); return 'simulation'; }
+  if (id === 'structure') return 'structured';
+  if (id === 'dependencies') { quantity = 11; selectedNode = 'portfolio'; renderGraph(); return 'architecture'; }
+  return 'pricing';
+});
+
+const onResize = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderPriceChart(); renderSimulationChart(); renderStructured(); drawGraphEdges(); }, 100); };
+window.addEventListener('resize', onResize);
+document.fonts?.ready.then(onResize);
+
+// Inspectable public state for reproducible demonstrations; no account or broker data.
+window.quantShowcase = { snapshot: () => ({ params: { ...params }, product: { ...product }, quantity, pricing: bs(params), graph: graphResult, simulation: simulationResult && { price: simulationResult.price, sampleCount: simulationResult.sampleCount, stale: simulationStale } }) };
+
+})();
+})();
+</script>
+</body>
+</html>
